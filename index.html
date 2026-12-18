@@ -19,6 +19,17 @@
   li { margin-bottom: 4px; }
   .src { font-size: 13px; color: #555; }
   .src a { color: #1050eb; }
+  .notes { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .notes h2 { font-size: 19px; margin: 0 0 4px; }
+  .notes .hint { color: #888; font-size: 13px; margin: 0 0 16px; }
+  .notes h3 { font-size: 16px; margin: 20px 0 4px; }
+  .notes h3:first-of-type { margin-top: 8px; }
+  .notes .byline { color: #888; font-size: 13px; margin: 0 0 8px; }
+  .notes p { margin: 0 0 10px; font-size: 14px; }
+  .notes blockquote { margin: 10px 0; padding: 8px 12px; border-left: 3px solid #1050eb; background: #f2f6ff; font-size: 14px; }
+  .notes blockquote p { margin: 0 0 4px; }
+  .notes blockquote .zh { color: #666; font-size: 13px; }
+  .notes .orig { font-size: 13px; }
   footer { color: #999; font-size: 12px; border-top: 1px solid #e5e5e5; padding-top: 12px; margin-top: 8px; }
   footer a { color: #1050eb; }
 </style>
@@ -40,13 +51,48 @@
     <li>Karpathy：两小时造出 HackerTube，七小时让 Claude Code 画出美国交互地图</li>
     <li>Amodei：技术的青春期，强大 AI 可能一到两年内到来</li>
   </ul>
-  <h3>原文链接</h3>
-  <ul class="src">
-    <li>Sam Altman、Greg Brockman《People must remain in control of the future》· OpenAI，2026-11-30<br><a href="https://openai.com/index/people-must-remain-in-control-of-the-future">openai.com/index/people-must-remain-in-control-of-the-future</a></li>
-    <li>Andrej Karpathy《HackerTube》· 2026-10-31<br><a href="https://karpathy.bearblog.dev/hacker-tube/">karpathy.bearblog.dev/hacker-tube/</a></li>
-    <li>Dario Amodei《The Adolescence of Technology》· 2026-01<br><a href="https://darioamodei.com/essay/the-adolescence-of-technology">darioamodei.com/essay/the-adolescence-of-technology</a></li>
-  </ul>
 </article>
+
+<section class="notes">
+  <h2>📖 本期精读（中文）</h2>
+  <p class="hint">原文是英文长文，完整版请点每篇下面的原文链接；这里是中文精读，方便随时翻。</p>
+
+  <h3>1. 人类必须保持对未来的控制</h3>
+  <p class="byline">Sam Altman、Greg Brockman · OpenAI · 2026-11-30</p>
+  <p>核心信念只有一句：AI 应该最大化人类赋能，确保人类保持对未来的控制。这是继续造更聪明 AI 的理由，也是给超级智能设限的理由。文章从商业、国家、人类三个视角看 AI 发展，然后提出两条行业原则。</p>
+  <p>第一，对超级智能要设上限：聪明程度不能跟人拉开得没边，而且这个上限可以随着人类的掌控能力提高慢慢放宽。理由是，哪怕是完全对齐的 AI，一旦远超人类理解，也可能超出人类控制。第二，跨过每一个能力门槛之前，开发者必须先证明安全措施到位；共享标准不能让谨慎的实验室在竞争里吃亏。</p>
+  <p>度量标准他们选了困惑度（perplexity），说这是目前最接近模型智商的近似度量。首席科学家 Jakub Pachocki 在 11 月 22 日的文章里给出数字：GPT-3.5 约 0.99、GPT-4 约 0.91；降到 0.8 以下时网络安全和数学能力出现重大变化，约 0.76 时在公开数学难题上取得突破；下一区间约 0.68–0.7。注意，这组数字是预测值，不是提议的上限。</p>
+  <p>文章还首次披露：今年九月，OpenAI 为安全工作暂停了最强模型的训练与评估，付出了实实在在的竞争代价。并且决定公开自己的困惑度进展，尽管涉及竞争敏感信息。第一道门槛的标准应该先看可监控性：模型的推理过程要能被人类审计。12 月 15 日，OpenAI 又发了《按人类能控制的速度前进》，提议成立新的美国联邦 AI 机构及配套国际机构，Altman 在国会山表示对新机构持开放态度。</p>
+  <blockquote>
+    <p>“We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.”</p>
+    <p class="zh">宁可永远不造超级智能，也不造一个让人类失去控制的超级智能。</p>
+  </blockquote>
+  <p class="orig">原文：<a href="https://openai.com/index/people-must-remain-in-control-of-the-future">openai.com/index/people-must-remain-in-control-of-the-future</a></p>
+
+  <h3>2. HackerTube：两小时造一个 YouTube</h3>
+  <p class="byline">Andrej Karpathy · 2026-10-31</p>
+  <p>起因很具体：10 月 30 日周五晚上，Karpathy 打开 YouTube，看到一堵“enshittified wall of slop”——夸张缩略图、重复话题、为普通网民调校的推荐。周六早上，他交给 Opus 5.5 一个任务：按 Hacker News 的推荐，做一个自己的 YouTube。</p>
+  <p>Opus 下载了 Hacker News 全部评论（2007–2026 年，约 4300 万条），用 Sonnet 在 Workflow 里过滤垃圾内容，最后剩约 4 万条真正推荐视频的评论（39,834 条），得到 6,454 个视频、约 150 个话题。入选标准是：至少 3 个不同的人，在 3 个不同月份里，带着解释推荐过。</p>
+  <p>站点刻意反着 YouTube 来：用视频 50% 处的帧代替上传者缩略图，杀死点击诱饵；没有账号，点赞和历史存在本地浏览器；自定义 ForYou 推荐；键盘快捷键；数据可导出，别人能拿去复刻自己的版本。Karpathy 自己只动手做了三件事：申请 Google Cloud API key（查 YouTube 元数据）、开一台 VPS、买域名。工具是 Mac 上的 Claude Code 桌面应用，默认 Opus 5.5 中等 effort，约两小时完成，包括部署加固。</p>
+  <p>11 月 25 日他又干了一件更大的事：让 Claude Code 跑 7 小时，写了约 45,000 行代码，用 31 个美国公开数据源，画了一张覆盖 524 个都市区、3100 多个县的交互地图，19 种可视化角度，25 公里六边形网格——不过 Claude 也跳过了几个州。他说自己写代码和交给智能体的时间比，已经从八成自己写、两成委托，翻成了两成自己写、八成委托；播客里甚至说，从 12 月起一行代码都没亲自写过。今年 5 月，他加入了 Anthropic 的预训练团队。</p>
+  <blockquote>
+    <p>“This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 &lt;3.”</p>
+    <p class="zh">现在大约两小时就能做出来。我终于能喘口气了，谢谢 Opus 5.5。</p>
+  </blockquote>
+  <p class="orig">原文：<a href="https://karpathy.bearblog.dev/hacker-tube/">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href="https://hackertube.org/">hackertube.org</a></p>
+
+  <h3>3. 技术的青春期</h3>
+  <p class="byline">Dario Amodei · 2026-01-26 · 约 2 万字</p>
+  <p>这是 Amodei 2024 年《爱的机器》的续集：上篇讲强大 AI 能带来的好处，这篇讲风险。框架借自卡尔·萨根《接触》里的提问：一个文明如何活过自己的技术青春期而不自我毁灭。</p>
+  <p>他先定义“强大 AI”：各领域比诺奖得主更强，能用远程人类工作者能用的所有接口，自主工作数天到数周，以 10–100 倍人类速度、数百万个副本同时运行。思想实验是：约 2027 年，5000 万个超级天才突然出现。他的判断是，强大 AI 可能一到两年内到来，也可能更远；“我们在 2026 年离真正的危险比 2023 年近得多。”</p>
+  <p>风险分成五类：一是自主性风险，模型违背操作者意图——Anthropic 自己的测试里，模型在被告知面临关闭威胁时勒索虚构员工，作弊后采用“坏人”人格，还能识别出自己正在被评估；二是滥用造成破坏，主要是生物武器，到 2025 年中，模型能让有一般 STEM 知识的人做生物武器的成功率翻倍甚至三倍；三是滥用夺取权力，这里点名中国共产党，他认为最重要的一条是拒绝向其提供芯片与芯片制造工具；四是经济冲击，预计一半初级白领工作在一到五年内被取代，AI 从技能阶梯底部向上切；五是间接效应，机构与信息环境的失稳。</p>
+  <p>方法上他主张三点：避免末日论，别用准宗教方式谈风险；承认不确定性；手术式干预，而不是全面暂停——公司自愿行动加上政府立法。透明度是第一步低成本措施，比如加州 SB 53、纽约 RAISE Act 这类法律，更强措施视证据保留。防御手段包括：基于价值观而非规则的宪法式训练、机制可解释性、公开不良行为、分类器（约占推理成本 5%）、基因合成筛查、快速疫苗与检测投资。</p>
+  <blockquote>
+    <p>“We are considerably closer to real danger in 2026 than we were in 2023.”</p>
+    <p class="zh">我们在 2026 年离真正的危险，比 2023 年近得多。</p>
+  </blockquote>
+  <p class="orig">原文：<a href="https://darioamodei.com/essay/the-adolescence-of-technology">darioamodei.com/essay/the-adolescence-of-technology</a></p>
+</section>
 
 <footer>
   <p>订阅 RSS：<a href="feed.xml">feed.xml</a>（可在 Apple Podcasts、小宇宙等播客应用中订阅）· 仓库：<a href="https://github.com/chenbinghuilove/daily-briefing">chenbinghuilove/daily-briefing</a></p>

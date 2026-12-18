@@ -569,6 +569,15 @@ function submitWish(){
       toast('许愿收到，下一期见');
       document.getElementById('wishTopic').value = '';
       document.getElementById('wishDetail').value = '';
+      var box = document.getElementById('wishList');
+      var empty = box.querySelector('.wish-empty');
+      if(empty){ empty.remove(); }
+      var item = document.createElement('div');
+      item.className = 'wish-item';
+      item.innerHTML = '<h4>' + escHtml(topic) + '</h4>'
+        + (detail ? '<p>' + escHtml(detail.split('\n')[0]) + '</p>' : '')
+        + '<span>刚刚 · 你许的愿</span>';
+      box.prepend(item);
       loadWishes();
     } else {
       throw new Error((res.body && res.body.error) || ('http ' + res.status));
@@ -584,7 +593,7 @@ function submitWish(){
 }
 function loadWishes(){
   var box = document.getElementById('wishList');
-  fetch('https://api.github.com/repos/chenbinghuilove/daily-briefing/issues?state=open&per_page=20')
+  fetch('https://api.github.com/repos/chenbinghuilove/daily-briefing/issues?state=open&per_page=20&_=' + Date.now(), { cache: 'no-store' })
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function(items){
       var wishes = items.filter(function(it){ return it.title.indexOf('【许愿】') === 0; });

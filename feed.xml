@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+  <title>AI 大佬博文播报</title>
+  <link>https://chenbinghuilove.github.io/daily-briefing/</link>
+  <description>每天 5 分钟，读 AI 圈大佬最近写了什么。由 Muse 生成。</description>
+  <language>zh-CN</language>
+  <itunes:author>Wally</itunes:author>
+  <itunes:category text="Technology" />
+  <item>
+    <title>第一期：超级智能的边界</title>
+    <link>https://chenbinghuilove.github.io/daily-briefing/</link>
+    <description>本期精读三篇 AI 大佬博文：Altman 与 Brockman 谈超级智能的边界，Karpathy 两小时造出 HackerTube，Amodei 谈技术的青春期。</description>
+    <pubDate>Sat, 19 Dec 2026 00:30:00 +0800</pubDate>
+    <guid isPermaLink="false">daily-briefing-2026-12-19-ep01</guid>
+    <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-19.mp3" length="4526180" type="audio/mpeg" />
+    <itunes:duration>4:41</itunes:duration>
+  </item>
+</channel>
+</rss>

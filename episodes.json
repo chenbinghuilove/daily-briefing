@@ -31,7 +31,7 @@
           },
           "origHtml": "视频：<a href=\"https://www.youtube.com/watch?v=O_zcc6Xl12g\">youtube.com/watch?v=O_zcc6Xl12g</a> · 相关报道：<a href=\"https://juejin.cn/post/7719155516652044323\">掘金</a> · <a href=\"https://www.163.com/dy/article/LE991EL90556KHRQ.html\">网易</a>",
           "cardTitle": "土豆姐：所有代码都是垃圾，除了我的",
-          "grad": "linear-gradient(135deg,#eab308,#f59e0b)",
+          "grad": "#8A6D1B",
           "char": "土",
           "source": "Grok Bot · 原文精读",
           "search": "土豆姐 所有代码都是垃圾 除了我的 信任倒金字塔"
@@ -67,7 +67,7 @@
           },
           "origHtml": "原文：<a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future\">openai.com/index/people-must-remain-in-control-of-the-future</a>",
           "cardTitle": "Altman：超级智能的边界",
-          "grad": "linear-gradient(135deg,#1d4ed8,#0ea5e9)",
+          "grad": "#2F5D3A",
           "char": "超",
           "source": "OpenAI · 原文精读",
           "search": "Altman 超级智能 人类必须保持对未来的控制 OpenAI"
@@ -89,7 +89,7 @@
           },
           "origHtml": "原文：<a href=\"https://karpathy.bearblog.dev/hacker-tube/\">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href=\"https://hackertube.org/\">hackertube.org</a>",
           "cardTitle": "Karpathy：两小时造一个 YouTube",
-          "grad": "linear-gradient(135deg,#f97316,#f59e0b)",
+          "grad": "#B45309",
           "char": "造",
           "source": "Karpathy 博客 · 原文精读",
           "search": "Karpathy HackerTube 两小时 YouTube"
@@ -111,7 +111,7 @@
           },
           "origHtml": "原文：<a href=\"https://darioamodei.com/essay/the-adolescence-of-technology\">darioamodei.com/essay/the-adolescence-of-technology</a>",
           "cardTitle": "Amodei：技术的青春期",
-          "grad": "linear-gradient(135deg,#7c3aed,#db2777)",
+          "grad": "#7A2E2A",
           "char": "险",
           "source": "Dario Amodei · 原文精读",
           "search": "Amodei 技术的青春期 强大AI 风险"

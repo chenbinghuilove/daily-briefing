@@ -16,5 +16,14 @@
     <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-19.mp3" length="4526180" type="audio/mpeg" />
     <itunes:duration>4:41</itunes:duration>
   </item>
+  <item>
+    <title>第二期：土豆姐：所有代码都是垃圾，除了我的</title>
+    <link>https://chenbinghuilove.github.io/daily-briefing/</link>
+    <description>本期来自听友许愿：土豆姐的最新演讲。Lauren Tan《All Code Is Slop (Except Mine)》：一个月三千个 PR 背后的信任倒金字塔。</description>
+    <pubDate>Sat, 19 Dec 2026 02:38:48 +0800</pubDate>
+    <guid isPermaLink="false">daily-briefing-2026-12-19-ep02</guid>
+    <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-19-ep2.mp3" length="4585700" type="audio/mpeg" />
+    <itunes:duration>4:45</itunes:duration>
+  </item>
 </channel>
 </rss>

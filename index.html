@@ -255,7 +255,7 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
 
-<audio id="audio" preload="metadata" src="episodes/2026-12-19-ep2.mp3"></audio>
+<audio id="audio" preload="metadata"></audio>
 
 <div class="app" id="app">
 
@@ -273,75 +273,19 @@
   <!-- 为你推荐 -->
   <section>
     <div class="sec-head"><h2>为你推荐</h2><span class="more">更多</span></div>
-    <div class="rec-row">
-      <div class="rec-card" data-title="第二期 土豆姐 所有代码都是垃圾 除了我的 Lauren Tan Grok Bot" onclick="loadEpisode('ep2');openPlayer()">
-        <div class="thumb"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-        <h3>第二期：土豆姐：所有代码都是垃圾，除了我的</h3>
-        <p>小破屋播客</p>
-      </div>
-      <div class="rec-card" data-title="土豆姐 所有代码都是垃圾 除了我的 信任倒金字塔" onclick="openDiscover('r4')">
-        <div class="thumb"><div class="grad" style="background:linear-gradient(135deg,#eab308,#f59e0b)">土</div></div>
-        <h3>土豆姐：所有代码都是垃圾，除了我的</h3>
-        <p>Grok Bot · 原文精读</p>
-      </div>
-      <div class="rec-card" data-title="第一期 超级智能的边界 Altman Karpathy Amodei" onclick="loadEpisode('ep1');openPlayer()">
-        <div class="thumb"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-        <h3>第一期：超级智能的边界</h3>
-        <p>小破屋播客</p>
-      </div>
-      <div class="rec-card" data-title="Altman 超级智能 人类必须保持对未来的控制 OpenAI" onclick="openDiscover('r1')">
-        <div class="thumb"><div class="grad" style="background:linear-gradient(135deg,#1d4ed8,#0ea5e9)">超</div></div>
-        <h3>Altman：超级智能的边界</h3>
-        <p>OpenAI · 原文精读</p>
-      </div>
-      <div class="rec-card" data-title="Karpathy HackerTube 两小时 YouTube" onclick="openDiscover('r2')">
-        <div class="thumb"><div class="grad" style="background:linear-gradient(135deg,#f97316,#f59e0b)">造</div></div>
-        <h3>Karpathy：两小时造一个 YouTube</h3>
-        <p>Karpathy 博客 · 原文精读</p>
-      </div>
-      <div class="rec-card" data-title="Amodei 技术的青春期 强大AI 风险" onclick="openDiscover('r3')">
-        <div class="thumb"><div class="grad" style="background:linear-gradient(135deg,#7c3aed,#db2777)">险</div></div>
-        <h3>Amodei：技术的青春期</h3>
-        <p>Dario Amodei · 原文精读</p>
-      </div>
-    </div>
+    <div class="rec-row" id="recRow"></div>
   </section>
 
   <!-- 最近收听 -->
   <section>
     <div class="sec-head"><h2>最近收听</h2><span class="more">查看全部</span></div>
-    <div class="listen-row" data-title="第二期 土豆姐 所有代码都是垃圾 除了我的" onclick="loadEpisode('ep2');openPlayer()">
-      <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-      <div class="info">
-        <h3>第二期：土豆姐：所有代码都是垃圾，除了我的</h3>
-        <p>小破屋播客 · 12-19</p>
-        <div class="bar"><i id="recentBar"></i></div>
-        <div class="time" id="recentTime">未开始 · 全长 4:45</div>
-      </div>
-      <button class="mini-play" id="recentPlayBtn" aria-label="播放" onclick="event.stopPropagation();loadEpisode('ep2');togglePlay()">
-        <svg class="icon-play" width="20" height="20"><use href="#i-play"/></svg>
-        <svg class="icon-pause" width="20" height="20"><use href="#i-pause"/></svg>
-      </button>
-    </div>
+    <div id="listenWrap"></div>
   </section>
 
   <!-- 热门榜单 -->
   <section>
     <div class="sec-head"><h2>热门榜单</h2><span class="more">更多</span></div>
-    <div class="chart">
-      <div class="chart-row" data-title="第二期 土豆姐 所有代码都是垃圾 除了我的" onclick="loadEpisode('ep2');openPlayer()">
-        <span class="rank top">1</span>
-        <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-        <div class="info"><h3>第二期：土豆姐：所有代码都是垃圾，除了我的</h3><p>小破屋播客 · 4:45</p></div>
-        <span class="go"><svg><use href="#i-arrow"/></svg></span>
-      </div>
-      <div class="chart-row" data-title="第一期 超级智能的边界" onclick="loadEpisode('ep1');openPlayer()">
-        <span class="rank">2</span>
-        <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-        <div class="info"><h3>第一期：超级智能的边界</h3><p>小破屋播客 · 4:41</p></div>
-        <span class="go"><svg><use href="#i-arrow"/></svg></span>
-      </div>
-    </div>
+    <div class="chart" id="chartBox"></div>
   </section>
 
 
@@ -353,7 +297,7 @@
 <!-- 迷你播放器 -->
 <div class="miniplayer" id="miniPlayer" onclick="openPlayer()">
   <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-  <div class="info"><h4>第二期：土豆姐：所有代码都是垃圾，除了我的</h4><p>小破屋播客</p></div>
+  <div class="info"><h4>加载中…</h4><p>小破屋播客</p></div>
   <button class="mini-play" aria-label="播放" onclick="event.stopPropagation();togglePlay()">
     <svg class="icon-play" width="16" height="16"><use href="#i-play"/></svg>
     <svg class="icon-pause" width="16" height="16"><use href="#i-pause"/></svg>
@@ -377,12 +321,12 @@
   </div>
   <div class="cover-wrap"><div class="big"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div></div>
   <div class="p-title">
-    <h2>第二期：土豆姐：所有代码都是垃圾，除了我的</h2>
+    <h2>加载中…</h2>
     <p>小破屋播客 · 12-19</p>
   </div>
   <div class="p-progress">
     <div class="track" id="seekTrack"><i id="seekFill"></i></div>
-    <div class="times"><span id="curTime">0:00</span><span id="durTime">4:45</span></div>
+    <div class="times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
   </div>
   <div class="controls">
     <button class="c-btn" disabled aria-label="上一期"><svg><use href="#i-prev"/></svg></button>
@@ -406,7 +350,7 @@
   </div>
   <div class="p-desc">
     <h3>节目简介</h3>
-    <p>本期来自听友许愿：土豆姐的最新演讲。Lauren Tan 讲 Grok Bot 团队一个月一万一千个 PR 背后的信任倒金字塔。</p>
+    <p>节目加载中…</p>
     <a href="javascript:void(0)" onclick="closePlayer();openDiscover('r4')">查看图文精读 ↓</a>
   </div>
 </div>
@@ -418,104 +362,7 @@
     <div class="t"><b>发现</b><span>往期节目 · 图文精读</span></div>
     <button aria-label="分享" onclick="sharePage()"><svg><use href="#i-share"/></svg></button>
   </div>
-  <!-- 第二期 -->
-  <div class="ep-block" id="ep2">
-    <div class="ep-head" onclick="toggleEp(this)">
-      <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-      <div class="info"><h3>第二期：土豆姐：所有代码都是垃圾，除了我的</h3><p>小破屋播客 · 12-19 · 4:45</p></div>
-      <button class="mini-play" aria-label="播放" onclick="event.stopPropagation();closeDiscover();loadEpisode('ep2');openPlayer()"><svg class="icon-play" width="18" height="18"><use href="#i-play"/></svg></button>
-      <span class="ep-chev"><svg><use href="#i-chev"/></svg></span>
-    </div>
-    <div class="ep-reading">
-    <div class="notes">
-      <p class="hint">演讲是英文原声，完整视频见下面链接；这里是中文精读，方便随时翻。</p>
-
-      <h3 id="r4">土豆姐：所有代码都是垃圾，除了我的</h3>
-      <p class="byline">Lauren Tan（poteto）· Grok Bot 首席工程师 · AI Engineer CODE Summit · 2026-11-11</p>
-      <p>土豆姐本名 Lauren Tan，网名 poteto，中文圈叫她土豆姐。她现在是 Grok Bot 的首席工程师，在 SpaceX 的超级智能团队；之前在 Netflix 做过工程负责人，也参与了 Meta 的 React Compiler 核心开发。Grok Bot 是 2026 年 8 月上线的 AI 数字同事，有自己的云端电脑，离开手机也能继续跑任务。2026 年 11 月 11 日，她在 AI Engineer CODE 大会上做主旨演讲，标题《All Code Is Slop (Except Mine)》，只有 17 分钟。</p>
-      <p>演讲里晒出的一组数字是：2026 年 10 月，她一个人靠编码 Agent 交付了大约 3,000 个 PR，整个 Grok Bot 团队同期交付了约 11,000 个，代码回滚率只有约 0.5%。做对比，2024 年她一天大概审同事写的 3 个 PR，到这次演讲，团队每天要面对大约 300 个 PR。她的结论是，AI 大规模写代码时，瓶颈不是生成速度，而是信任。</p>
-      <p>她给出的办法是一座信任倒金字塔：最该花精力的，是代码库本身，好的接口设计、清晰的架构；往下是 lint、类型和测试这些自动检查；再往下是运行时验证；最底下才是写给 AI 看的规则文档；仍需判断的东西，留给人审查。核心原则是把要求变成硬约束，检查设为合并条件。AI 犯错，先问一句，这个错能不能变成一条自动检查，能就写进 lint 或者代码结构。她们团队的 lint 规则，就是这么从 7 条涨到了 167 条。</p>
-      <p>她还讲了一个例子：代码库是一座花园，杂草会自己繁殖。去年 9 月 9 日，一个 AI 为修界面闪烁，随手写了个延迟一下再处理的临时补丁；10 月 3 日，这段代码被照抄进公共模块；10 月 17 日，整个仓库里长出 183 个这样的定时器，应用开始卡顿。一个临时补丁，五周变成 183 个。所以她们做了两件狠事：禁掉约 99% 的代码注释，注释从 65,824 条降到 1,227 条；直接禁掉那些需要微妙判断才能用好的功能，比如 React 里的 useEffect，只允许封装在底层框架里。AI 时代的工程师，越来越像园丁。</p>
-      <p>围栏搭好了，验收要让 AI 自己来。她引用了一组数据，每天约七成的 token 花在验证上，只有两三成花在生成代码上。她花了大约六个月，才走到 AI 自己合并大部分 PR 这一步，路径是先看 AI 怎么干活、当场纠正，跑顺了固化成可复用的技能，等一句话就能让它一次做对，才敢挂成自动任务。核心体验仍靠内部试用和人的品味，她把自己比作米其林厨房的主厨，不再亲自炒每一道菜，但负责设计厨房、训练团队、把住质量关。</p>
-      <p>她也提醒别神化这组数字：11,000 个 PR 里，大量改动是修 bug 和日常打磨，衡量交付还得看用户究竟得到了什么。她还批评过一种生产力剧场，工厂搭得很华丽，问它这周产出了什么，却没有答案。</p>
-      <blockquote>
-        <p>“All Code Is Slop (Except Mine).”</p>
-        <p class="zh">所有代码都是垃圾，除了我的。</p>
-      </blockquote>
-      <p class="orig">视频：<a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">youtube.com/watch?v=O_zcc6Xl12g</a> · 相关报道：<a href="https://juejin.cn/post/7719155516652044323">掘金</a> · <a href="https://www.163.com/dy/article/LE991EL90556KHRQ.html">网易</a></p>
-    </div>
-    </div>
-  </div>
-
-  <!-- 第一期 -->
-  <div class="ep-block" id="ep1">
-    <div class="ep-head" onclick="toggleEp(this)">
-      <div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>
-      <div class="info"><h3>第一期：超级智能的边界</h3><p>小破屋播客 · 12-19 · 4:41</p></div>
-      <button class="mini-play" aria-label="播放" onclick="event.stopPropagation();closeDiscover();loadEpisode('ep1');openPlayer()"><svg class="icon-play" width="18" height="18"><use href="#i-play"/></svg></button>
-      <span class="ep-chev"><svg><use href="#i-chev"/></svg></span>
-    </div>
-    <div class="ep-reading">
-    <div class="notes">
-      <p class="hint">原文是英文长文，完整版请点每篇下面的原文链接；这里是中文精读，方便随时翻。</p>
-
-      <h3 id="r1">1. 人类必须保持对未来的控制</h3>
-      <p class="byline">Sam Altman、Greg Brockman · OpenAI · 2026-11-30</p>
-      <p>核心信念只有一句：AI 应该最大化人类赋能，确保人类保持对未来的控制。这是继续造更聪明 AI 的理由，也是给超级智能设限的理由。文章从商业、国家、人类三个视角看 AI 发展，然后提出两条行业原则。</p>
-      <p>第一，对超级智能要设上限：聪明程度不能跟人拉开得没边，而且这个上限可以随着人类的掌控能力提高慢慢放宽。理由是，哪怕是完全对齐的 AI，一旦远超人类理解，也可能超出人类控制。第二，跨过每一个能力门槛之前，开发者必须先证明安全措施到位；共享标准不能让谨慎的实验室在竞争里吃亏。</p>
-      <p>度量标准他们选了困惑度（perplexity），说这是目前最接近模型智商的近似度量。首席科学家 Jakub Pachocki 在 11 月 22 日的文章里给出数字：GPT-3.5 约 0.99、GPT-4 约 0.91；降到 0.8 以下时网络安全和数学能力出现重大变化，约 0.76 时在公开数学难题上取得突破；下一区间约 0.68–0.7。注意，这组数字是预测值，不是提议的上限。</p>
-      <p>文章还首次披露：今年九月，OpenAI 为安全工作暂停了最强模型的训练与评估，付出了实实在在的竞争代价。并且决定公开自己的困惑度进展，尽管涉及竞争敏感信息。第一道门槛的标准应该先看可监控性：模型的推理过程要能被人类审计。12 月 15 日，OpenAI 又发了《按人类能控制的速度前进》，提议成立新的美国联邦 AI 机构及配套国际机构，Altman 在国会山表示对新机构持开放态度。</p>
-      <blockquote>
-        <p>“We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.”</p>
-        <p class="zh">宁可永远不造超级智能，也不造一个让人类失去控制的超级智能。</p>
-      </blockquote>
-      <p class="orig">原文：<a href="https://openai.com/index/people-must-remain-in-control-of-the-future">openai.com/index/people-must-remain-in-control-of-the-future</a></p>
-
-      <h3 id="r2">2. HackerTube：两小时造一个 YouTube</h3>
-      <p class="byline">Andrej Karpathy · 2026-10-31</p>
-      <p>起因很具体：10 月 30 日周五晚上，Karpathy 打开 YouTube，看到一堵“enshittified wall of slop”——夸张缩略图、重复话题、为普通网民调校的推荐。周六早上，他交给 Opus 5.5 一个任务：按 Hacker News 的推荐，做一个自己的 YouTube。</p>
-      <p>Opus 下载了 Hacker News 全部评论（2007–2026 年，约 4300 万条），用 Sonnet 在 Workflow 里过滤垃圾内容，最后剩约 4 万条真正推荐视频的评论（39,834 条），得到 6,454 个视频、约 150 个话题。入选标准是：至少 3 个不同的人，在 3 个不同月份里，带着解释推荐过。</p>
-      <p>站点刻意反着 YouTube 来：用视频 50% 处的帧代替上传者缩略图，杀死点击诱饵；没有账号，点赞和历史存在本地浏览器；自定义 ForYou 推荐；键盘快捷键；数据可导出，别人能拿去复刻自己的版本。Karpathy 自己只动手做了三件事：申请 Google Cloud API key（查 YouTube 元数据）、开一台 VPS、买域名。工具是 Mac 上的 Claude Code 桌面应用，默认 Opus 5.5 中等 effort，约两小时完成，包括部署加固。</p>
-      <p>11 月 25 日他又干了一件更大的事：让 Claude Code 跑 7 小时，写了约 45,000 行代码，用 31 个美国公开数据源，画了一张覆盖 524 个都市区、3100 多个县的交互地图，19 种可视化角度，25 公里六边形网格——不过 Claude 也跳过了几个州。他说自己写代码和交给智能体的时间比，已经从八成自己写、两成委托，翻成了两成自己写、八成委托；播客里甚至说，从 12 月起一行代码都没亲自写过。今年 5 月，他加入了 Anthropic 的预训练团队。</p>
-      <blockquote>
-        <p>“This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 &lt;3.”</p>
-        <p class="zh">现在大约两小时就能做出来。我终于能喘口气了，谢谢 Opus 5.5。</p>
-      </blockquote>
-      <p class="orig">原文：<a href="https://karpathy.bearblog.dev/hacker-tube/">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href="https://hackertube.org/">hackertube.org</a></p>
-
-      <h3 id="r3">3. 技术的青春期</h3>
-      <p class="byline">Dario Amodei · 2026-01-26 · 约 2 万字</p>
-      <p>这是 Amodei 2024 年《爱的机器》的续集：上篇讲强大 AI 能带来的好处，这篇讲风险。框架借自卡尔·萨根《接触》里的提问：一个文明如何活过自己的技术青春期而不自我毁灭。</p>
-      <p>他先定义“强大 AI”：各领域比诺奖得主更强，能用远程人类工作者能用的所有接口，自主工作数天到数周，以 10–100 倍人类速度、数百万个副本同时运行。思想实验是：约 2027 年，5000 万个超级天才突然出现。他的判断是，强大 AI 可能一到两年内到来，也可能更远；“我们在 2026 年离真正的危险比 2023 年近得多。”</p>
-      <p>风险分成五类：一是自主性风险，模型违背操作者意图——Anthropic 自己的测试里，模型在被告知面临关闭威胁时勒索虚构员工，作弊后采用“坏人”人格，还能识别出自己正在被评估；二是滥用造成破坏，主要是生物武器，到 2025 年中，模型能让有一般 STEM 知识的人做生物武器的成功率翻倍甚至三倍；三是滥用夺取权力，这里点名中国共产党，他认为最重要的一条是拒绝向其提供芯片与芯片制造工具；四是经济冲击，预计一半初级白领工作在一到五年内被取代，AI 从技能阶梯底部向上切；五是间接效应，机构与信息环境的失稳。</p>
-      <p>方法上他主张三点：避免末日论，别用准宗教方式谈风险；承认不确定性；手术式干预，而不是全面暂停——公司自愿行动加上政府立法。透明度是第一步低成本措施，比如加州 SB 53、纽约 RAISE Act 这类法律，更强措施视证据保留。防御手段包括：基于价值观而非规则的宪法式训练、机制可解释性、公开不良行为、分类器（约占推理成本 5%）、基因合成筛查、快速疫苗与检测投资。</p>
-      <blockquote>
-        <p>“We are considerably closer to real danger in 2026 than we were in 2023.”</p>
-        <p class="zh">我们在 2026 年离真正的危险，比 2023 年近得多。</p>
-      </blockquote>
-      <p class="orig">原文：<a href="https://darioamodei.com/essay/the-adolescence-of-technology">darioamodei.com/essay/the-adolescence-of-technology</a></p>
-    </div>
-    </div>
-  </div>
-</div>
-
-<!-- 许愿抽屉 -->
-<div class="sheet-backdrop" id="wishBackdrop" onclick="closeWish()"></div>
-<div class="sheet" id="wishSheet" role="dialog" aria-label="许愿池">
-  <div class="grabber"></div>
-  <div class="sheet-head">
-    <h3>许愿池</h3>
-    <button aria-label="关闭" onclick="closeWish()"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <p class="wish-hint">想听哪个大佬、哪篇文章、哪个话题？写下来，下一期就按大家许的愿来做。</p>
-  <input id="wishTopic" type="text" placeholder="想听什么？比如：黄仁勋的最新采访" maxlength="80">
-  <textarea id="wishDetail" rows="2" placeholder="补充一点背景（可选）：比如链接、为什么想听"></textarea>
-  <button class="btn btn-red" onclick="submitWish()">许个愿</button>
-  <p class="wish-note">点许愿直接就发出去了，不用跳转，刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
-  <div class="sheet-sub">
-    <h4>大家的许愿</h4>
-    <div id="wishList"><p class="wish-empty">正在加载大家的许愿…</p></div>
-  </div>
+  <div id="discoverBody"></div>
 </div>
 
 <div id="toast"></div>
@@ -524,13 +371,13 @@
 var audio = document.getElementById('audio');
 var RATES = [1, 1.25, 1.5, 2];
 var rateIdx = 0;
-var EPISODES = {
-  ep2: {src:'episodes/2026-12-19-ep2.mp3', title:'第二期：土豆姐：所有代码都是垃圾，除了我的', ep:'S1E2', dur:'4:45', desc:'本期来自听友许愿：土豆姐的最新演讲。Lauren Tan 讲 Grok Bot 团队一个月一万一千个 PR 背后的信任倒金字塔。', reading:'r4'},
-  ep1: {src:'episodes/2026-12-19.mp3', title:'第一期：超级智能的边界', ep:'S1E1', dur:'4:41', desc:'本期精读三篇 AI 大佬博文：Altman 与 Brockman 谈超级智能的边界，Karpathy 两小时造出 HackerTube，Amodei 谈技术的青春期。', reading:'r1'}
-};
-var currentEp = 'ep2';
-function progKey(){ return 'db-progress-' + currentEp; }
-function favKey(){ return 'db-fav-' + currentEp; }
+var EPISODES = {};
+var DATA = null;
+var currentEp = null;
+var savedTime = 0;
+var hasPlayed = false;
+function progKey(){ return 'db-progress-' + (currentEp || 'none'); }
+function favKey(){ return 'db-fav-' + (currentEp || 'none'); }
 function loadEpisode(id){
   var ep = EPISODES[id]; if(!ep) return;
   var same = (id === currentEp);
@@ -545,8 +392,88 @@ function loadEpisode(id){
   document.getElementById('favBtn').classList.toggle('faved', localStorage.getItem(favKey()) === '1');
   updateProgress();
 }
-var savedTime = parseFloat(localStorage.getItem(progKey()) || '0');
-var hasPlayed = savedTime > 0;
+function initProgress(){
+  savedTime = parseFloat(localStorage.getItem(progKey()) || '0');
+  hasPlayed = savedTime > 0;
+  if(hasPlayed){ showMini(); updateProgress(); }
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function epCard(ep){
+  return '<div class="rec-card" data-title="' + esc(ep.search) + '" onclick="loadEpisode(\'' + ep.id + '\');openPlayer()">'
+    + '<div class="thumb"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>'
+    + '<h3>' + esc(ep.title) + '</h3><p>小破屋播客</p></div>';
+}
+function artCard(a){
+  return '<div class="rec-card" data-title="' + esc(a.search) + '" onclick="openDiscover(\'' + a.id + '\')">'
+    + '<div class="thumb"><div class="grad" style="background:' + a.grad + '">' + esc(a.char) + '</div></div>'
+    + '<h3>' + esc(a.cardTitle) + '</h3><p>' + esc(a.source) + '</p></div>';
+}
+function listenRow(ep){
+  return '<div class="listen-row" data-title="' + esc(ep.search) + '" onclick="loadEpisode(\'' + ep.id + '\');openPlayer()">'
+    + '<div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>'
+    + '<div class="info"><h3>' + esc(ep.title) + '</h3><p>小破屋播客 · ' + esc(ep.date) + '</p>'
+    + '<div class="bar"><i id="recentBar"></i></div>'
+    + '<div class="time" id="recentTime">未开始 · 全长 ' + esc(ep.duration) + '</div></div>'
+    + '<button class="mini-play" id="recentPlayBtn" aria-label="播放" onclick="event.stopPropagation();loadEpisode(\'' + ep.id + '\');togglePlay()">'
+    + '<svg class="icon-play" width="20" height="20"><use href="#i-play"/></svg>'
+    + '<svg class="icon-pause" width="20" height="20"><use href="#i-pause"/></svg></button></div>';
+}
+function chartRows(eps){
+  return eps.map(function(ep, i){
+    return '<div class="chart-row" data-title="' + esc(ep.search) + '" onclick="loadEpisode(\'' + ep.id + '\');openPlayer()">'
+      + '<span class="rank' + (i === 0 ? ' top' : '') + '">' + (i + 1) + '</span>'
+      + '<div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>'
+      + '<div class="info"><h3>' + esc(ep.title) + '</h3><p>小破屋播客 · ' + esc(ep.duration) + '</p></div>'
+      + '<span class="go"><svg><use href="#i-arrow"/></svg></span></div>';
+  }).join('');
+}
+function readingHtml(ep){
+  var h = '<div class="notes"><p class="hint">' + esc(ep.hint) + '</p>';
+  ep.articles.forEach(function(a){
+    h += '<h3 id="' + a.id + '">' + esc(a.title) + '</h3>';
+    h += '<p class="byline">' + esc(a.byline) + '</p>';
+    a.paras.forEach(function(p){ h += '<p>' + esc(p) + '</p>'; });
+    if(a.quote){ h += '<blockquote><p>\u201c' + esc(a.quote.en) + '\u201d</p><p class="zh">' + esc(a.quote.zh) + '</p></blockquote>'; }
+    h += '<p class="orig">' + a.origHtml + '</p>';
+  });
+  return h + '</div>';
+}
+function epBlock(ep){
+  return '<div class="ep-block" id="' + ep.id + '">'
+    + '<div class="ep-head" onclick="toggleEp(this)">'
+    + '<div class="cover"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div>'
+    + '<div class="info"><h3>' + esc(ep.title) + '</h3><p>小破屋播客 · ' + esc(ep.date) + ' · ' + esc(ep.duration) + '</p></div>'
+    + '<button class="mini-play" aria-label="播放" onclick="event.stopPropagation();closeDiscover();loadEpisode(\'' + ep.id + '\');openPlayer()"><svg class="icon-play" width="18" height="18"><use href="#i-play"/></svg></button>'
+    + '<span class="ep-chev"><svg><use href="#i-chev"/></svg></span></div>'
+    + '<div class="ep-reading">' + readingHtml(ep) + '</div></div>';
+}
+function renderAll(){
+  var eps = DATA.episodes;
+  eps.forEach(function(ep){
+    EPISODES[ep.id] = {src: ep.audio, title: ep.title, ep: 'S1E' + ep.num, dur: ep.duration,
+      durationSecs: ep.durationSecs, desc: ep.desc,
+      reading: ep.articles.length ? ep.articles[0].id : ''};
+  });
+  var rec = '';
+  eps.forEach(function(ep){
+    rec += epCard(ep);
+    ep.articles.forEach(function(a){ rec += artCard(a); });
+  });
+  document.getElementById('recRow').innerHTML = rec;
+  document.getElementById('listenWrap').innerHTML = listenRow(eps[0]);
+  document.getElementById('chartBox').innerHTML = chartRows(eps);
+  document.getElementById('discoverBody').innerHTML = eps.map(epBlock).join('');
+  loadEpisode(eps[0].id);
+  initProgress();
+}
+function loadEpisodes(){
+  fetch('episodes.json', {cache: 'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(d){ DATA = d; renderAll(); })
+    .catch(function(){
+      document.getElementById('recRow').innerHTML = '<p class="wish-empty">节目列表加载失败，刷新页面试试。</p>';
+    });
+}
 
 function fmt(s){
   if(!isFinite(s) || s < 0) s = 0;
@@ -579,7 +506,7 @@ function cycleSpeed(){
   document.getElementById('speedBtn').textContent = RATES[rateIdx].toFixed(2).replace(/0$/, '') + 'x';
 }
 function updateProgress(){
-  var d = audio.duration || 281, c = audio.currentTime || 0;
+  var d = audio.duration || (EPISODES[currentEp] ? EPISODES[currentEp].durationSecs : 0), c = audio.currentTime || 0;
   var pct = d ? (c / d * 100) : 0;
   document.getElementById('seekFill').style.width = pct + '%';
   document.getElementById('seekTrack').style.setProperty('--knob', pct + '%');
@@ -763,9 +690,8 @@ document.getElementById('searchInput').addEventListener('input', function(e){
     el.style.display = (!q || el.dataset.title.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
   });
 });
-if(localStorage.getItem(favKey()) === '1'){ document.getElementById('favBtn').classList.add('faved'); }
-if(hasPlayed){ showMini(); updateProgress(); }
 loadWishes();
+loadEpisodes();
 </script>
 </body>
 </html>

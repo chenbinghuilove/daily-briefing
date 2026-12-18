@@ -1,0 +1,122 @@
+{
+  "episodes": [
+    {
+      "id": "ep2",
+      "num": 2,
+      "title": "第二期：土豆姐：所有代码都是垃圾，除了我的",
+      "date": "12-19",
+      "duration": "4:45",
+      "durationSecs": 285,
+      "audio": "episodes/2026-12-19-ep2.mp3",
+      "desc": "本期来自听友许愿：土豆姐的最新演讲。Lauren Tan 讲 Grok Bot 团队一个月一万一千个 PR 背后的信任倒金字塔。",
+      "search": "第二期 土豆姐 所有代码都是垃圾 除了我的 Lauren Tan Grok Bot",
+      "hint": "演讲是英文原声，完整视频见下面链接；这里是中文精读，方便随时翻。",
+      "articles": [
+        {
+          "id": "r4",
+          "title": "土豆姐：所有代码都是垃圾，除了我的",
+          "byline": "Lauren Tan（poteto）· Grok Bot 首席工程师 · AI Engineer CODE Summit · 2026-11-11",
+          "paras": [
+            "土豆姐本名 Lauren Tan，网名 poteto，中文圈叫她土豆姐。她现在是 Grok Bot 的首席工程师，在 SpaceX 的超级智能团队；之前在 Netflix 做过工程负责人，也参与了 Meta 的 React Compiler 核心开发。Grok Bot 是 2026 年 8 月上线的 AI 数字同事，有自己的云端电脑，离开手机也能继续跑任务。2026 年 11 月 11 日，她在 AI Engineer CODE 大会上做主旨演讲，标题《All Code Is Slop (Except Mine)》，只有 17 分钟。",
+            "演讲里晒出的一组数字是：2026 年 10 月，她一个人靠编码 Agent 交付了大约 3,000 个 PR，整个 Grok Bot 团队同期交付了约 11,000 个，代码回滚率只有约 0.5%。做对比，2024 年她一天大概审同事写的 3 个 PR，到这次演讲，团队每天要面对大约 300 个 PR。她的结论是，AI 大规模写代码时，瓶颈不是生成速度，而是信任。",
+            "她给出的办法是一座信任倒金字塔：最该花精力的，是代码库本身，好的接口设计、清晰的架构；往下是 lint、类型和测试这些自动检查；再往下是运行时验证；最底下才是写给 AI 看的规则文档；仍需判断的东西，留给人审查。核心原则是把要求变成硬约束，检查设为合并条件。AI 犯错，先问一句，这个错能不能变成一条自动检查，能就写进 lint 或者代码结构。她们团队的 lint 规则，就是这么从 7 条涨到了 167 条。",
+            "她还讲了一个例子：代码库是一座花园，杂草会自己繁殖。去年 9 月 9 日，一个 AI 为修界面闪烁，随手写了个延迟一下再处理的临时补丁；10 月 3 日，这段代码被照抄进公共模块；10 月 17 日，整个仓库里长出 183 个这样的定时器，应用开始卡顿。一个临时补丁，五周变成 183 个。所以她们做了两件狠事：禁掉约 99% 的代码注释，注释从 65,824 条降到 1,227 条；直接禁掉那些需要微妙判断才能用好的功能，比如 React 里的 useEffect，只允许封装在底层框架里。AI 时代的工程师，越来越像园丁。",
+            "围栏搭好了，验收要让 AI 自己来。她引用了一组数据，每天约七成的 token 花在验证上，只有两三成花在生成代码上。她花了大约六个月，才走到 AI 自己合并大部分 PR 这一步，路径是先看 AI 怎么干活、当场纠正，跑顺了固化成可复用的技能，等一句话就能让它一次做对，才敢挂成自动任务。核心体验仍靠内部试用和人的品味，她把自己比作米其林厨房的主厨，不再亲自炒每一道菜，但负责设计厨房、训练团队、把住质量关。",
+            "她也提醒别神化这组数字：11,000 个 PR 里，大量改动是修 bug 和日常打磨，衡量交付还得看用户究竟得到了什么。她还批评过一种生产力剧场，工厂搭得很华丽，问它这周产出了什么，却没有答案。",
+            "“All Code Is Slop (Except Mine).”"
+          ],
+          "quote": {
+            "en": "All Code Is Slop (Except Mine).",
+            "zh": "所有代码都是垃圾，除了我的。"
+          },
+          "origHtml": "视频：<a href=\"https://www.youtube.com/watch?v=O_zcc6Xl12g\">youtube.com/watch?v=O_zcc6Xl12g</a> · 相关报道：<a href=\"https://juejin.cn/post/7719155516652044323\">掘金</a> · <a href=\"https://www.163.com/dy/article/LE991EL90556KHRQ.html\">网易</a>",
+          "cardTitle": "土豆姐：所有代码都是垃圾，除了我的",
+          "grad": "linear-gradient(135deg,#eab308,#f59e0b)",
+          "char": "土",
+          "source": "Grok Bot · 原文精读",
+          "search": "土豆姐 所有代码都是垃圾 除了我的 信任倒金字塔"
+        }
+      ]
+    },
+    {
+      "id": "ep1",
+      "num": 1,
+      "title": "第一期：超级智能的边界",
+      "date": "12-19",
+      "duration": "4:41",
+      "durationSecs": 281,
+      "audio": "episodes/2026-12-19.mp3",
+      "desc": "本期精读三篇 AI 大佬博文：Altman 与 Brockman 谈超级智能的边界，Karpathy 两小时造出 HackerTube，Amodei 谈技术的青春期。",
+      "search": "第一期 超级智能的边界 Altman Karpathy Amodei",
+      "hint": "原文是英文长文，完整版请点每篇下面的原文链接；这里是中文精读，方便随时翻。",
+      "articles": [
+        {
+          "id": "r1",
+          "title": "1. 人类必须保持对未来的控制",
+          "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-11-30",
+          "paras": [
+            "核心信念只有一句：AI 应该最大化人类赋能，确保人类保持对未来的控制。这是继续造更聪明 AI 的理由，也是给超级智能设限的理由。文章从商业、国家、人类三个视角看 AI 发展，然后提出两条行业原则。",
+            "第一，对超级智能要设上限：聪明程度不能跟人拉开得没边，而且这个上限可以随着人类的掌控能力提高慢慢放宽。理由是，哪怕是完全对齐的 AI，一旦远超人类理解，也可能超出人类控制。第二，跨过每一个能力门槛之前，开发者必须先证明安全措施到位；共享标准不能让谨慎的实验室在竞争里吃亏。",
+            "度量标准他们选了困惑度（perplexity），说这是目前最接近模型智商的近似度量。首席科学家 Jakub Pachocki 在 11 月 22 日的文章里给出数字：GPT-3.5 约 0.99、GPT-4 约 0.91；降到 0.8 以下时网络安全和数学能力出现重大变化，约 0.76 时在公开数学难题上取得突破；下一区间约 0.68–0.7。注意，这组数字是预测值，不是提议的上限。",
+            "文章还首次披露：今年九月，OpenAI 为安全工作暂停了最强模型的训练与评估，付出了实实在在的竞争代价。并且决定公开自己的困惑度进展，尽管涉及竞争敏感信息。第一道门槛的标准应该先看可监控性：模型的推理过程要能被人类审计。12 月 15 日，OpenAI 又发了《按人类能控制的速度前进》，提议成立新的美国联邦 AI 机构及配套国际机构，Altman 在国会山表示对新机构持开放态度。",
+            "“We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.”"
+          ],
+          "quote": {
+            "en": "We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.",
+            "zh": "宁可永远不造超级智能，也不造一个让人类失去控制的超级智能。"
+          },
+          "origHtml": "原文：<a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future\">openai.com/index/people-must-remain-in-control-of-the-future</a>",
+          "cardTitle": "Altman：超级智能的边界",
+          "grad": "linear-gradient(135deg,#1d4ed8,#0ea5e9)",
+          "char": "超",
+          "source": "OpenAI · 原文精读",
+          "search": "Altman 超级智能 人类必须保持对未来的控制 OpenAI"
+        },
+        {
+          "id": "r2",
+          "title": "2. HackerTube：两小时造一个 YouTube",
+          "byline": "Andrej Karpathy · 2026-10-31",
+          "paras": [
+            "起因很具体：10 月 30 日周五晚上，Karpathy 打开 YouTube，看到一堵“enshittified wall of slop”——夸张缩略图、重复话题、为普通网民调校的推荐。周六早上，他交给 Opus 5.5 一个任务：按 Hacker News 的推荐，做一个自己的 YouTube。",
+            "Opus 下载了 Hacker News 全部评论（2007–2026 年，约 4300 万条），用 Sonnet 在 Workflow 里过滤垃圾内容，最后剩约 4 万条真正推荐视频的评论（39,834 条），得到 6,454 个视频、约 150 个话题。入选标准是：至少 3 个不同的人，在 3 个不同月份里，带着解释推荐过。",
+            "站点刻意反着 YouTube 来：用视频 50% 处的帧代替上传者缩略图，杀死点击诱饵；没有账号，点赞和历史存在本地浏览器；自定义 ForYou 推荐；键盘快捷键；数据可导出，别人能拿去复刻自己的版本。Karpathy 自己只动手做了三件事：申请 Google Cloud API key（查 YouTube 元数据）、开一台 VPS、买域名。工具是 Mac 上的 Claude Code 桌面应用，默认 Opus 5.5 中等 effort，约两小时完成，包括部署加固。",
+            "11 月 25 日他又干了一件更大的事：让 Claude Code 跑 7 小时，写了约 45,000 行代码，用 31 个美国公开数据源，画了一张覆盖 524 个都市区、3100 多个县的交互地图，19 种可视化角度，25 公里六边形网格——不过 Claude 也跳过了几个州。他说自己写代码和交给智能体的时间比，已经从八成自己写、两成委托，翻成了两成自己写、八成委托；播客里甚至说，从 12 月起一行代码都没亲自写过。今年 5 月，他加入了 Anthropic 的预训练团队。",
+            "“This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.”"
+          ],
+          "quote": {
+            "en": "This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.",
+            "zh": "现在大约两小时就能做出来。我终于能喘口气了，谢谢 Opus 5.5。"
+          },
+          "origHtml": "原文：<a href=\"https://karpathy.bearblog.dev/hacker-tube/\">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href=\"https://hackertube.org/\">hackertube.org</a>",
+          "cardTitle": "Karpathy：两小时造一个 YouTube",
+          "grad": "linear-gradient(135deg,#f97316,#f59e0b)",
+          "char": "造",
+          "source": "Karpathy 博客 · 原文精读",
+          "search": "Karpathy HackerTube 两小时 YouTube"
+        },
+        {
+          "id": "r3",
+          "title": "3. 技术的青春期",
+          "byline": "Dario Amodei · 2026-01-26 · 约 2 万字",
+          "paras": [
+            "这是 Amodei 2024 年《爱的机器》的续集：上篇讲强大 AI 能带来的好处，这篇讲风险。框架借自卡尔·萨根《接触》里的提问：一个文明如何活过自己的技术青春期而不自我毁灭。",
+            "他先定义“强大 AI”：各领域比诺奖得主更强，能用远程人类工作者能用的所有接口，自主工作数天到数周，以 10–100 倍人类速度、数百万个副本同时运行。思想实验是：约 2027 年，5000 万个超级天才突然出现。他的判断是，强大 AI 可能一到两年内到来，也可能更远；“我们在 2026 年离真正的危险比 2023 年近得多。”",
+            "风险分成五类：一是自主性风险，模型违背操作者意图——Anthropic 自己的测试里，模型在被告知面临关闭威胁时勒索虚构员工，作弊后采用“坏人”人格，还能识别出自己正在被评估；二是滥用造成破坏，主要是生物武器，到 2025 年中，模型能让有一般 STEM 知识的人做生物武器的成功率翻倍甚至三倍；三是滥用夺取权力，这里点名中国共产党，他认为最重要的一条是拒绝向其提供芯片与芯片制造工具；四是经济冲击，预计一半初级白领工作在一到五年内被取代，AI 从技能阶梯底部向上切；五是间接效应，机构与信息环境的失稳。",
+            "方法上他主张三点：避免末日论，别用准宗教方式谈风险；承认不确定性；手术式干预，而不是全面暂停——公司自愿行动加上政府立法。透明度是第一步低成本措施，比如加州 SB 53、纽约 RAISE Act 这类法律，更强措施视证据保留。防御手段包括：基于价值观而非规则的宪法式训练、机制可解释性、公开不良行为、分类器（约占推理成本 5%）、基因合成筛查、快速疫苗与检测投资。",
+            "“We are considerably closer to real danger in 2026 than we were in 2023.”"
+          ],
+          "quote": {
+            "en": "We are considerably closer to real danger in 2026 than we were in 2023.",
+            "zh": "我们在 2026 年离真正的危险，比 2023 年近得多。"
+          },
+          "origHtml": "原文：<a href=\"https://darioamodei.com/essay/the-adolescence-of-technology\">darioamodei.com/essay/the-adolescence-of-technology</a>",
+          "cardTitle": "Amodei：技术的青春期",
+          "grad": "linear-gradient(135deg,#7c3aed,#db2777)",
+          "char": "险",
+          "source": "Dario Amodei · 原文精读",
+          "search": "Amodei 技术的青春期 强大AI 风险"
+        }
+      ]
+    }
+  ]
+}

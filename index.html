@@ -389,6 +389,24 @@
   <div id="discoverBody"></div>
 </div>
 
+<div class="sheet-backdrop" id="wishBackdrop" onclick="closeWish()"></div>
+<div class="sheet" id="wishSheet" role="dialog" aria-label="许愿池">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <h3>许愿池</h3>
+    <button aria-label="关闭" onclick="closeWish()"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <p class="wish-hint">想听哪个大佬、哪篇文章、哪个话题？写下来，下一期就按大家许的愿来做。</p>
+  <input id="wishTopic" type="text" placeholder="想听什么？比如：黄仁勋的最新采访" maxlength="80">
+  <textarea id="wishDetail" rows="2" placeholder="补充一点背景（可选）：比如链接、为什么想听"></textarea>
+  <button class="btn btn-red" onclick="submitWish()">许个愿</button>
+  <p class="wish-note">点许愿直接就发出去了，不用跳转，刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
+  <div class="sheet-sub">
+    <h4>大家的许愿</h4>
+    <div id="wishList"><p class="wish-empty">正在加载大家的许愿…</p></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>

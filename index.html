@@ -161,13 +161,23 @@
   .player .p-desc p{font-size:14px;margin:0 0 8px;color:#333;}
   .player .p-desc a{color:#1050eb;font-size:14px;}
 
-  /* ---------- 许愿池 ---------- */
-  .wish-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;}
+  /* ---------- 许愿抽屉 ---------- */
+  .sheet-backdrop{position:fixed;inset:0;z-index:60;background:rgba(20,20,20,.45);opacity:0;pointer-events:none;transition:opacity .3s;}
+  .sheet-backdrop.show{opacity:1;pointer-events:auto;}
+  .sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;z-index:61;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.22);transform:translateX(-50%) translateY(103%);transition:transform .38s cubic-bezier(.32,.72,.28,1);max-height:88vh;overflow-y:auto;padding:8px 18px calc(20px + env(safe-area-inset-bottom));}
+  .sheet.open{transform:translateX(-50%) translateY(0);}
+  .grabber{width:40px;height:4px;border-radius:99px;background:#d9d7d2;margin:4px auto 10px;}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .sheet-head h3{font-size:18px;margin:0;}
+  .sheet-head button{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#555;background:#eceae6;border-radius:50%;}
+  .sheet-head button svg{width:18px;height:18px;}
   .wish-hint{font-size:14px;margin:0 0 12px;}
-  .wish-card input[type=text],.wish-card textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;outline:none;margin-bottom:10px;background:#faf9f7;resize:vertical;}
-  .wish-card input[type=text]:focus,.wish-card textarea:focus{border-color:var(--red);background:#fff;}
-  .wish-card .btn{width:100%;}
+  .sheet input[type=text],.sheet textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;outline:none;margin-bottom:10px;background:#fff;resize:vertical;}
+  .sheet input[type=text]:focus,.sheet textarea:focus{border-color:var(--red);}
+  .sheet .btn{width:100%;}
   .wish-note{font-size:12px;color:var(--muted);margin:10px 0 0;}
+  .sheet-sub{margin-top:18px;}
+  .sheet-sub h4{font-size:15px;margin:0 0 2px;}
   .wish-item{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:12px;}
   .wish-item h4{font-size:14px;margin:0 0 2px;}
   .wish-item p{font-size:13px;color:#555;margin:0 0 2px;}
@@ -232,6 +242,7 @@
   <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 </svg>
 
 <audio id="audio" preload="metadata" src="episodes/2026-12-19.mp3"></audio>
@@ -309,19 +320,6 @@
         <div class="cover dash">敬请期待</div>
         <div class="info"><h3>第二期 · 制作中</h3><p>明早 7 点更新</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- 许愿池 -->
-  <section id="wish">
-    <div class="sec-head"><h2>许愿池</h2><span class="more">下一期想听什么</span></div>
-    <div class="wish-card">
-      <p class="wish-hint">想听哪个大佬、哪篇文章、哪个话题？写下来，下一期就按大家许的愿来做。</p>
-      <input id="wishTopic" type="text" placeholder="想听什么？比如：黄仁勋的最新采访" maxlength="80">
-      <textarea id="wishDetail" rows="2" placeholder="补充一点背景（可选）：比如链接、为什么想听"></textarea>
-      <button class="btn btn-red" onclick="submitWish()">许个愿</button>
-      <p class="wish-note">点许愿直接就发出去了，不用跳转，刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
-      <div id="wishList"><p class="wish-empty">正在加载大家的许愿…</p></div>
     </div>
   </section>
 
@@ -448,6 +446,25 @@
   </div>
 </div>
 
+<!-- 许愿抽屉 -->
+<div class="sheet-backdrop" id="wishBackdrop" onclick="closeWish()"></div>
+<div class="sheet" id="wishSheet" role="dialog" aria-label="许愿池">
+  <div class="grabber"></div>
+  <div class="sheet-head">
+    <h3>许愿池</h3>
+    <button aria-label="关闭" onclick="closeWish()"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <p class="wish-hint">想听哪个大佬、哪篇文章、哪个话题？写下来，下一期就按大家许的愿来做。</p>
+  <input id="wishTopic" type="text" placeholder="想听什么？比如：黄仁勋的最新采访" maxlength="80">
+  <textarea id="wishDetail" rows="2" placeholder="补充一点背景（可选）：比如链接、为什么想听"></textarea>
+  <button class="btn btn-red" onclick="submitWish()">许个愿</button>
+  <p class="wish-note">点许愿直接就发出去了，不用跳转，刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
+  <div class="sheet-sub">
+    <h4>大家的许愿</h4>
+    <div id="wishList"><p class="wish-empty">正在加载大家的许愿…</p></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
@@ -517,8 +534,20 @@ function goReading(id){
 function goTab(tab){
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === tab); });
   if(tab === 'home'){ window.scrollTo({top:0, behavior:'smooth'}); }
-  else if(tab === 'wish'){ goReading('wish'); }
+  else if(tab === 'wish'){ openWish(); }
   else if(tab === 'discover'){ goReading('reading'); }
+}
+function openWish(){
+  document.getElementById('wishBackdrop').classList.add('show');
+  document.getElementById('wishSheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  loadWishes();
+}
+function closeWish(){
+  document.getElementById('wishBackdrop').classList.remove('show');
+  document.getElementById('wishSheet').classList.remove('open');
+  document.body.style.overflow = '';
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === 'home'); });
 }
 function escHtml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

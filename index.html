@@ -320,7 +320,7 @@
       <input id="wishTopic" type="text" placeholder="想听什么？比如：黄仁勋的最新采访" maxlength="80">
       <textarea id="wishDetail" rows="2" placeholder="补充一点背景（可选）：比如链接、为什么想听"></textarea>
       <button class="btn btn-red" onclick="submitWish()">许个愿</button>
-      <p class="wish-note">点许愿会跳转到 GitHub，点一下 Submit 就发出去了；回来刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
+      <p class="wish-note">点许愿直接就发出去了，不用跳转，刷新页面就能看到。许愿会同步到仓库，Muse 每天做节目时会看到。</p>
       <div id="wishList"><p class="wish-empty">正在加载大家的许愿…</p></div>
     </div>
   </section>
@@ -523,15 +523,35 @@ function goTab(tab){
 function escHtml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+var WISH_WORKER = 'https://daily-briefing-wish.xiaoxiaodingdong1986.workers.dev/';
 function submitWish(){
   var topic = document.getElementById('wishTopic').value.trim();
   var detail = document.getElementById('wishDetail').value.trim();
   if(!topic){ toast('先写一句想听什么'); document.getElementById('wishTopic').focus(); return; }
-  var title = '【许愿】' + topic;
-  var body = (detail ? detail + '\n\n' : '') + '许愿时间：' + new Date().toLocaleString('zh-CN', {hour12:false}) + '\n来源：播报页面许愿池';
-  var url = 'https://github.com/chenbinghuilove/daily-briefing/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-  toast('正在打开 GitHub 提交许愿…');
-  window.open(url, '_blank');
+  toast('正在提交许愿…');
+  fetch(WISH_WORKER, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ topic: topic, detail: detail })
+  })
+  .then(function(r){ return r.json().then(function(j){ return { status: r.status, body: j }; }); })
+  .then(function(res){
+    if(res.body && res.body.ok){
+      toast('许愿收到，下一期见');
+      document.getElementById('wishTopic').value = '';
+      document.getElementById('wishDetail').value = '';
+      loadWishes();
+    } else {
+      throw new Error((res.body && res.body.error) || ('http ' + res.status));
+    }
+  })
+  .catch(function(){
+    toast('直接提交失败，正在打开 GitHub 提交…');
+    var title = '【许愿】' + topic;
+    var body = (detail ? detail + '\n\n' : '') + '许愿时间：' + new Date().toLocaleString('zh-CN', {hour12:false}) + '\n来源：播报页面许愿池';
+    var url = 'https://github.com/chenbinghuilove/daily-briefing/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank');
+  });
 }
 function loadWishes(){
   var box = document.getElementById('wishList');

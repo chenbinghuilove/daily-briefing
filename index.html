@@ -553,6 +553,19 @@ function escHtml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 var WISH_WORKER = 'https://daily-briefing-wish.xiaoxiaodingdong1986.workers.dev/';
+var pendingWish = null; // 刚提交、服务器列表里还不一定有的许愿，列表刷新时要保留显示
+function renderPendingWish(){
+  if(!pendingWish) return;
+  var box = document.getElementById('wishList');
+  var empty = box.querySelector('.wish-empty');
+  if(empty){ empty.remove(); }
+  var item = document.createElement('div');
+  item.className = 'wish-item';
+  item.innerHTML = '<h4>' + escHtml(pendingWish.topic) + '</h4>'
+    + (pendingWish.detail ? '<p>' + escHtml(pendingWish.detail.split('\n')[0]) + '</p>' : '')
+    + '<span>刚刚 · 你许的愿</span>';
+  box.prepend(item);
+}
 function submitWish(){
   var topic = document.getElementById('wishTopic').value.trim();
   var detail = document.getElementById('wishDetail').value.trim();
@@ -569,15 +582,8 @@ function submitWish(){
       toast('许愿收到，下一期见');
       document.getElementById('wishTopic').value = '';
       document.getElementById('wishDetail').value = '';
-      var box = document.getElementById('wishList');
-      var empty = box.querySelector('.wish-empty');
-      if(empty){ empty.remove(); }
-      var item = document.createElement('div');
-      item.className = 'wish-item';
-      item.innerHTML = '<h4>' + escHtml(topic) + '</h4>'
-        + (detail ? '<p>' + escHtml(detail.split('\n')[0]) + '</p>' : '')
-        + '<span>刚刚 · 你许的愿</span>';
-      box.prepend(item);
+      pendingWish = { topic: topic, detail: detail };
+      renderPendingWish();
       loadWishes();
     } else {
       throw new Error((res.body && res.body.error) || ('http ' + res.status));
@@ -597,7 +603,7 @@ function loadWishes(){
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function(items){
       var wishes = items.filter(function(it){ return it.title.indexOf('【许愿】') === 0; });
-      if(!wishes.length){ box.innerHTML = '<p class="wish-empty">还没有人许愿，来当第一个吧。</p>'; return; }
+      if(!wishes.length && !pendingWish){ box.innerHTML = '<p class="wish-empty">还没有人许愿，来当第一个吧。</p>'; return; }
       box.innerHTML = wishes.map(function(it){
         var t = it.title.replace('【许愿】', '');
         var d = new Date(it.created_at);
@@ -607,6 +613,11 @@ function loadWishes(){
           + (excerpt ? '<p>' + escHtml(excerpt) + '</p>' : '')
           + '<span>' + date + ' · ' + escHtml(it.user ? it.user.login : '') + ' 许的愿</span></div>';
       }).join('');
+      if(pendingWish){
+        var found = wishes.some(function(it){ return it.title.replace('【许愿】', '') === pendingWish.topic; });
+        if(found){ pendingWish = null; }
+        else { renderPendingWish(); }
+      }
     })
     .catch(function(){ box.innerHTML = '<p class="wish-empty">许愿列表暂时加载不出来，刷新页面试试。</p>'; });
 }

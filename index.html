@@ -510,11 +510,13 @@ function updateProgress(){
   var pct = d ? (c / d * 100) : 0;
   document.getElementById('seekFill').style.width = pct + '%';
   document.getElementById('seekTrack').style.setProperty('--knob', pct + '%');
-  document.getElementById('recentBar').style.width = pct + '%';
+  if(DATA && currentEp === DATA.episodes[0].id){
+    document.getElementById('recentBar').style.width = pct + '%';
+    document.getElementById('recentTime').textContent = c > 1 ? ('已听 ' + fmt(c) + ' / 全长 ' + fmt(d)) : ('未开始 · 全长 ' + fmt(d));
+  }
   document.getElementById('miniBar').style.width = pct + '%';
   document.getElementById('curTime').textContent = fmt(c);
   document.getElementById('durTime').textContent = fmt(d);
-  document.getElementById('recentTime').textContent = c > 1 ? ('已听 ' + fmt(c) + ' / 全长 ' + fmt(d)) : ('未开始 · 全长 ' + fmt(d));
   if(c > 1 && !hasPlayed){ hasPlayed = true; showMini(); }
 }
 function showMini(){
@@ -684,12 +686,14 @@ document.getElementById('seekTrack').addEventListener('click', function(e){
   var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
   if(audio.duration){ audio.currentTime = ratio * audio.duration; }
 });
-document.getElementById('searchInput').addEventListener('input', function(e){
-  var q = e.target.value.trim().toLowerCase();
+function doSearch(){
+  var q = document.getElementById('searchInput').value.trim().toLowerCase();
   document.querySelectorAll('[data-title]').forEach(function(el){
     el.style.display = (!q || el.dataset.title.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
   });
-});
+}
+document.getElementById('searchInput').addEventListener('input', doSearch);
+document.getElementById('searchInput').addEventListener('search', doSearch);
 loadWishes();
 loadEpisodes();
 </script>

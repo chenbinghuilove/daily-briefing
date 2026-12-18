@@ -1,6 +1,83 @@
 {
   "episodes": [
     {
+      "id": "ep3",
+      "num": 3,
+      "title": "第三期：这一周，大佬们都在谈刹车",
+      "date": "12-19",
+      "duration": "4:06",
+      "durationSecs": 246,
+      "audio": "episodes/2026-12-19-ep3.mp3",
+      "desc": "本期精读三篇：Amodei 开出五条前沿 AI 立法原则，OpenAI 向国会要一个联邦 AI 机构，TIME 把年度人物给了 Amodei。",
+      "search": "第三期 大佬们都在谈刹车 Amodei 立法原则 联邦 AI 机构 TIME 年度人物",
+      "hint": "三篇都是 2026 年 12 月的原文，中文精读在下面，原文与报道链接在每篇末尾。",
+      "articles": [
+        {
+          "id": "r5",
+          "title": "1. Amodei：给前沿定速的五条立法原则",
+          "byline": "Dario Amodei · Anthropic CEO · 2026-11-30",
+          "paras": [
+            "2026 年 11 月 30 日，Anthropic 首席执行官 Dario Amodei 发表《我们必须给前沿定速》第二部分，这是他 9 月呼吁放慢 AI 发展速度的续集。这一次，他把呼吁写成了五条立法建议：风险评估、强制测试与审计、嵌入式评估员、给递归自我改进设限速、给整个前沿划界。",
+            "五条原则的具体内容是：每次训练或内部部署新模型之前都要做风险评估，覆盖对齐、监控与安全风险，严重事故要公开披露；政府或其认可的第三方对前沿模型做强制测试与审计，测生物、网络安全、失控等国家安全风险，不合格的发布或训练可以被叫停；向每家前沿公司派驻评估员，给予大致相当于员工的权限，像银行监管员一样核查安全措施是否如其所言；给递归自我改进设一个限速，新模型诞生后先等六十到九十天，才能拿去帮着造下一代；由有资质的机构设定能力阈值与安全要求，能力跨过红线而安全没跟上的模型，不许训练、不许部署。",
+            "Amodei 也写了自家先做的部分。Anthropic 已经把下一代模型的预训练推迟了至少六周，从 11 月推到 1 月，主要为了有时间加固模型权重的安全防护和对齐质量；到 1 月如果还不满意，就继续推迟。另外，公司内部已经在试一条十四天的规矩：新模型训出来，先等十四天，再拿去帮着研发下一代。文章也承认，小规模的内部研发仍在继续，多少能抵消一部分延迟。",
+            "这篇文章的背景是 9 月那篇之后的一场官司：9 月 Amodei 呼吁放慢之后，付费订阅用户起诉了 Anthropic 等公司，指控它们约定放慢模型改进速度、违反美国竞争法，Anthropic 否认指控，法院尚未裁决。五条原则等于把“放慢”从一家公司的自愿选择，变成了他希望写进法律的东西。"
+          ],
+          "quote": {
+            "en": "I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.",
+            "zh": "但我确信，在这段最凶险的旅程上，我们不仅要朝正确的方向掌舵，还要慢下来，慢到足以安全通过。"
+          },
+          "origHtml": "原文：<a href=\"https://darioamodei.com/post/we-must-pace-the-frontier-part-2\">darioamodei.com/post/we-must-pace-the-frontier-part-2</a>",
+          "cardTitle": "Amodei：给前沿定速的五条原则",
+          "grad": "#2F5D3A",
+          "char": "慢",
+          "source": "Dario Amodei · 原文精读",
+          "search": "Amodei 给前沿定速 五条立法原则 递归自我改进 限速"
+        },
+        {
+          "id": "r6",
+          "title": "2. Altman：向国会要一个联邦 AI 机构",
+          "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-12-15",
+          "paras": [
+            "2026 年 12 月 15 日，OpenAI 首席执行官 Sam Altman 和总裁 Greg Brockman 去了华盛顿，当面向国会和特朗普政府提了一个建议：新建一个联邦 AI 机构，专门管最强大的那批系统。前一天，12 月 14 日，Altman 还在佛罗里达 G20 峰会间隙，跟各国领导人谈了同一套想法。",
+            "按 OpenAI 在备忘录和公司博文里的说法，这个机构要做四件事：给最强大的 AI 系统设定能力上限；检查 AI 是怎么开发的，可以自己查，也可以请独立专家查；设立安全检查点，开发者必须通过检查才能往更强的系统走；对达不到安全标准的开发者，要求先解决背后的风险再继续。机构的使命是双重的：防住 AI 带来的严重伤害，同时让技术的好处惠及所有人。OpenAI 还建议配一个对应的国际机构，各国一起制定共同的安全标准。",
+            "OpenAI 把这个提议的起点写成一句话：AI 只能以人类能控制的速度前进。这是 11 月 30 日 Altman 与 Brockman 那篇《人类必须保持对未来的控制》的续集：从提出两条行业原则，走到了向政府要一个有实权的机构。不过要说清楚，这目前还只是一个提议，没有法案，没有议员提案，也没有时间表，ChatGPT 用户今天什么都不会变。",
+            "同一天还有个配套动作。12 月 14 日，OpenAI 对齐负责人 Kai Chen 发了博文《在超级智能时代保持人类的理解》，说公司不追求完全的递归自我改进，还把内部一个缩写为 RSI、意思是递归自我改进的研究团队，改名叫“研究智能”，就是怕名字让人误会。提议建机构、改团队名字，两件事放一起看：这家最激进的公司，也在给自己系安全带。"
+          ],
+          "quote": {
+            "en": "AI should advance only as fast as people can control it.",
+            "zh": "AI 只能以人类能控制的速度前进。"
+          },
+          "origHtml": "报道：<a href=\"https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/\">Nextgov/FCW</a> · <a href=\"https://fedscoop.com/openai-proposes-federal-ai-regulatory-agency-with-international-companion/\">FedScoop</a>",
+          "cardTitle": "Altman：向国会要一个联邦 AI 机构",
+          "grad": "#B45309",
+          "char": "管",
+          "source": "OpenAI · 原文精读",
+          "search": "Altman 联邦 AI 机构 国会 华盛顿 安全检查点"
+        },
+        {
+          "id": "r7",
+          "title": "3. TIME 年度人物：Dario Amodei",
+          "byline": "TIME · 总编辑 Sam Jacobs · 封面故事 Billy Perrigo · 2026-12-10",
+          "paras": [
+            "2026 年 12 月 10 日，TIME 杂志宣布，二零二六年的年度人物是 Anthropic 联合创始人兼首席执行官 Dario Amodei。这是 TIME 连续第二年把年度人物给到 AI：上一年是被称作“AI 架构师”的一组科技领袖，今年则只给了 Amodei 一个人。总编辑 Sam Jacobs 在给读者的信里写，Amodei 开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛。",
+            "TIME 选他的理由，是一年里最大的新闻几乎都绕不开他：1 月他发表长文《技术的青春期》，2 月 Anthropic 与五角大楼就军事用途起争执，春天发布了有网络安全能力的 Mythos 模型，夏天卷入关于失控智能体的争论，11 月 19 日 Anthropic 在纳斯达克上市，募资八百一十亿美元，是有史以来最大的一次 IPO，TIME 说开盘估值大约一点五万亿美元；Claude 已经被一半以上的财富五百强公司使用。连预测市场都没猜到，揭晓前半小时，交易者给 Amodei 当选的概率还不到百分之十。",
+            "TIME 也特意说明，年度人物不是奖，是“最塑造这一年的人”，好坏都算。封面故事由记者 Billy Perrigo 执笔，基于两次对 Amodei 的深度采访，包括 11 月 30 日在 Anthropic 旧金山总部的一小时长谈，以及对四十多人的数十小时采访。文章里写，Amodei 如今身家大约二百八十亿美元，但比起钱，他更在意自己握住了这项技术的方向盘。",
+            "这篇报道里也有一个需要留意的细节：TIME 在文章中披露，Anthropic 的投资方包括 Salesforce，而 TIME 的老板正是 Salesforce 首席执行官 Marc Benioff。TIME 把这层关系写进了正文。Amodei 本人则在采访里说，AI 按他自己的说法，既可能治愈癌症，也可能毁灭所有人。Jacobs 的评语是：他是这个 AI 时代的先知，也集中体现了它的矛盾。"
+          ],
+          "quote": {
+            "en": "For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race, Dario Amodei is TIME's 2026 Person of the Year.",
+            "zh": "他开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛——Dario Amodei 是 TIME 二零二六年度人物。"
+          },
+          "origHtml": "报道：<a href=\"https://www.poynter.org/commentary/2026/times-interesting-choice-for-person-of-the-year/\">Poynter</a> · <a href=\"https://b2bnews.co.nz/articles/dario-amodei-time-person-of-the-year-2026/\">B2B News</a>",
+          "cardTitle": "TIME 年度人物：Amodei",
+          "grad": "#7A2E2A",
+          "char": "人",
+          "source": "TIME · 原文精读",
+          "search": "TIME 年度人物 Amodei 2026 Person of the Year"
+        }
+      ]
+    },
+    {
       "id": "ep2",
       "num": 2,
       "title": "第二期：土豆姐：所有代码都是垃圾，除了我的",

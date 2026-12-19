@@ -1,6 +1,78 @@
 {
   "episodes": [
     {
+      "id": "ep4",
+      "num": 4,
+      "title": "第四期：马斯克说，我们已经进入奇点",
+      "date": "12-20",
+      "duration": "4:35",
+      "durationSecs": 275,
+      "audio": "episodes/2026-12-20.mp3",
+      "desc": "本期来自听友许愿：马斯克最近的一次演讲。拆解他 12 月 6 日 Tim Pool 访谈《奇点已至》的五句话：奇点已至、全民史诗级收入、数十亿机器人、国债唯一的解、特斯拉转向机器人。",
+      "search": "第四期 马斯克 我们已经进入奇点 Tim Pool 全民史诗级收入 机器人 国债 Optimus",
+      "hint": "本期按听友许愿定制：原文是约 90 分钟的英文访谈视频，下面是中文精读，视频与报道链接在每篇末尾。",
+      "articles": [
+        {
+          "id": "r8",
+          "title": "1. 奇点已至，与全民史诗级收入",
+          "byline": "Elon Musk · The Tim Pool Show 访谈 · 2026-12-06 录制",
+          "paras": [
+            "2026 年 12 月 6 日，马斯克做客美国播客 The Tim Pool Show，聊了约 90 分钟，访谈标题就叫《奇点已至》（The Singularity is Here），12 月 7 日上线。这是他最近一次有完整实录、被中英文媒体广泛报道的长篇讲话。",
+            "主持人问是否已进入技术奇点，他回答：是的，我们已经在奇点里面了。理由是 AI 已开始递归自我改进，每轮循环越来越快；他说今年自己就被 AI 进展震撼了约六次，像脸上挨了一拳。他的意思不是某天突然天翻地覆，而是加速的过程已经开始。",
+            "他还提出「全民史诗级收入」：只保温饱的全民基本收入太保守，机器人把建房、食物、医疗成本压到极低后，普通人的实质生活水平将超过今天的亿万富翁，他预测五到十年内实现。要提醒的是，这是他的预测，不是已落地的政策；他自己也承认过渡期会相当难受。"
+          ],
+          "quote": {
+            "en": "Yeah, we're in the singularity.",
+            "zh": "是的，我们已经在奇点里面了。"
+          },
+          "origHtml": "原视频：<a href=\"https://www.youtube.com/watch?v=JtqP8AufO64\">YouTube《The Singularity is Here with Elon Musk》</a>",
+          "cardTitle": "马斯克：我们已经进入奇点",
+          "grad": "#7A2E2A",
+          "char": "奇",
+          "source": "Elon Musk · 访谈精读",
+          "search": "马斯克 奇点已至 Tim Pool 全民史诗级收入"
+        },
+        {
+          "id": "r9",
+          "title": "2. 数十亿台机器人，与国债唯一的解",
+          "byline": "Elon Musk · 同场访谈 · 路透社 2026-12-09 报道",
+          "paras": [
+            "他预测，十到十五年内全球会出现数十亿台机器人，超级智能总和远超全人类。到那时，一个人借助 AI Agent 就能开公司，网约车司机可以拥有 20 辆全天候运营的车，建筑工人管理一支 Optimus 队伍——工作从亲手干活，变成指挥机器干活。",
+            "最出圈的一句是关于美国国债：他说超级智能机器人是唯一不导致社会崩溃和破产的还债办法，逻辑是债务靠增长来还，而机器人带来的生产力爆发是唯一足够大的增长。路透社 12 月 9 日的报道专门引了这句话。同样，这只是他的判断，不是经济学界共识。"
+          ],
+          "quote": {
+            "en": "The only solution to the national debt that doesn't involve total societal collapse and bankruptcy, is superintelligence robots.",
+            "zh": "解决国债问题、又不导致社会全面崩溃和破产的唯一办法，是超级智能机器人。"
+          },
+          "origHtml": "报道：<a href=\"https://headlinesxtra.com/2026/12/09/elon-musk-ai-robots-national-debt-ageing-populations-singularity-2026/\">路透社 2026-12-09 报道（转引）</a>；中文编译：<a href=\"https://www.xueqiu.com/4156342760/420391876\">雪球</a>",
+          "cardTitle": "数十亿机器人与国债的解",
+          "grad": "#B45309",
+          "char": "机",
+          "source": "Elon Musk · 访谈精读",
+          "search": "马斯克 数十亿机器人 美国国债 超级智能"
+        },
+        {
+          "id": "r10",
+          "title": "3. 特斯拉转向机器人，奥特曼罕见同频",
+          "byline": "Elon Musk · 同场访谈 · 停产消息首见 2026 年 1 月财报会",
+          "paras": [
+            "落到他自己的公司：特斯拉重心从卖车转向自动驾驶与人形机器人，停产 Model S/X，把 Fremont 产线空间改装为第三代 Optimus 量产基地，目标年产一百万台；他还说 Cybercab 的利润约为 Cybertruck 的 10 倍。时间要校准：停产最早是 2026 年 1 月 29 日财报电话会宣布的，12 月访谈是重申并落实产线改造，不是新宣布。",
+            "有意思的是，同一个周末，Sam Altman 在 a16z Show 上也说人类正处在奇点前夜。一个说已经进去了，一个说站在门口，两人罕见同频。而这一周从刹车、立法到奇点已至，大佬们争的其实是同一件事：速度。"
+          ],
+          "quote": {
+            "en": "My prediction is to achieve 'epic income for everyone' within five to ten years.",
+            "zh": "我的预测是，五到十年内实现人人史诗级收入。"
+          },
+          "origHtml": "相关：<a href=\"https://www.teslaoracle.com/2026/12/12/cybercab-is-10-times-more-profitable-than-the-cybertruck-elon-musk-at-the-2026-tesla-shareholder-meeting/\">12 月 3 日特斯拉股东大会演讲报道</a>",
+          "cardTitle": "特斯拉转向机器人",
+          "grad": "#2F5D3A",
+          "char": "转",
+          "source": "Elon Musk · 访谈精读",
+          "search": "特斯拉 Optimus Model S X 停产 Cybercab 奥特曼 奇点前夜"
+        }
+      ]
+    },
+    {
       "id": "ep3",
       "num": 3,
       "title": "第三期：这一周，大佬们都在谈刹车",

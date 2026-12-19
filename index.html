@@ -19,7 +19,7 @@
   body{font-family:var(--sans);background:#E9E4D8;color:var(--ink);line-height:1.6;}
   a{color:inherit;text-decoration:none;}
   button{font-family:inherit;border:0;background:none;cursor:pointer;padding:0;color:inherit;}
-  .app{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;padding-bottom:132px;box-shadow:0 0 40px rgba(29,27,24,.12);}
+  .app{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;padding-bottom:150px;box-shadow:0 0 40px rgba(29,27,24,.12);}
 
   /* ---------- 顶栏 ---------- */
   .topbar{position:sticky;top:0;z-index:20;background:rgba(244,240,232,.94);backdrop-filter:blur(12px);padding:16px 18px 12px;border-bottom:1px solid var(--line);}
@@ -58,14 +58,14 @@
   .hero .play-row{display:flex;align-items:center;gap:14px;}
   .hero .play-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ox);color:#FFFDF8;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);}
   .hero .play-btn svg{width:16px;height:16px;}
-  .hero .read-link{font-size:13px;color:var(--yellow);font-weight:600;}
+  .hero .read-link{font-size:15px;color:var(--yellow);font-weight:700;padding:6px 2px;}
 
   /* ---------- 继续收听 ---------- */
   .listen-row{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;align-items:center;cursor:pointer;}
   .listen-row .cover{width:60px;height:60px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line);}
   .listen-row .cover svg{width:100%;height:100%;display:block;}
   .listen-row .info{flex:1;min-width:0;}
-  .listen-row .info h3{font-family:var(--serif);font-size:16px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .listen-row .info h3{font-family:var(--serif);font-size:16px;line-height:1.35;margin:0 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;}
   .listen-row .info p{font-size:12px;color:var(--muted);margin:0 0 8px;}
   .bar{height:4px;background:#EAE4D6;border-radius:99px;overflow:hidden;}
   .bar i{display:block;height:100%;background:var(--ox);width:0%;border-radius:99px;}
@@ -96,7 +96,7 @@
   .ep-row .cover{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line);}
   .ep-row .cover svg{width:100%;height:100%;display:block;}
   .ep-row .info{flex:1;min-width:0;}
-  .ep-row .info h3{font-family:var(--serif);font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ep-row .info h3{font-family:var(--serif);font-size:15px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;}
   .ep-row .info p{font-size:12px;color:var(--muted);margin:2px 0 0;}
   .ep-row .badge{font-size:11px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 8px;flex:none;font-weight:700;}
   .ep-row .play{width:38px;height:38px;border-radius:50%;background:var(--ox);color:#FFFDF8;display:flex;align-items:center;justify-content:center;flex:none;}
@@ -192,7 +192,7 @@
   .ep-head .cover{width:56px;height:56px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line);}
   .ep-head .cover svg{width:100%;height:100%;display:block;}
   .ep-head .info{flex:1;min-width:0;}
-  .ep-head .info h3{font-family:var(--serif);font-size:15px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ep-head .info h3{font-family:var(--serif);font-size:15px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;}
   .ep-head .info p{font-size:12px;color:var(--muted);margin:2px 0 0;}
   .ep-head .mini-play{width:40px;height:40px;flex:none;}
   .ep-head .mini-play svg{width:18px;height:18px;}
@@ -448,7 +448,7 @@ function heroHtml(ep){
     + '<h3>' + esc(ep.title) + '</h3>'
     + '<p class="desc">' + esc(ep.desc) + '</p>'
     + '<div class="meta"><span class="pill">' + esc(ep.duration) + '</span>' + (wish ? '<span class="pill wish">听友许愿</span>' : '') + '</div>'
-    + '<div class="play-row"><button class="play-btn" onclick="event.stopPropagation();loadEpisode(\'' + ep.id + '\');togglePlay()"><svg width="16" height="16"><use href="#i-play"/></svg>播放本期</button>'
+    + '<div class="play-row"><button class="play-btn" onclick="event.stopPropagation();loadEpisode(\'' + ep.id + '\');togglePlay();openPlayer()"><svg width="16" height="16"><use href="#i-play"/></svg>播放本期</button>'
     + '<span class="read-link" onclick="event.stopPropagation();openDiscover(\'' + ep.articles[0].id + '\')">查看图文精读 ↓</span></div></div>';
 }
 function readingItemHtml(a){
@@ -623,6 +623,13 @@ function escHtml(s){
 }
 var WISH_WORKER = 'https://daily-briefing-wish.xiaoxiaodingdong1986.workers.dev/';
 var pendingWish = null; // 刚提交、服务器列表里还不一定有的许愿，列表刷新时要保留显示
+try { pendingWish = JSON.parse(localStorage.getItem('db-pending-wish') || 'null'); } catch(e){}
+function savePendingWish(){
+  try {
+    if(pendingWish){ localStorage.setItem('db-pending-wish', JSON.stringify(pendingWish)); }
+    else { localStorage.removeItem('db-pending-wish'); }
+  } catch(e){}
+}
 function renderPendingWish(){
   if(!pendingWish) return;
   var box = document.getElementById('wishList');
@@ -652,6 +659,7 @@ function submitWish(){
       document.getElementById('wishTopic').value = '';
       document.getElementById('wishDetail').value = '';
       pendingWish = { topic: topic, detail: detail };
+      savePendingWish();
       renderPendingWish();
       loadWishes();
     } else {
@@ -666,29 +674,58 @@ function submitWish(){
     window.open(url, '_blank');
   });
 }
+function renderWishList(wishes){
+  var box = document.getElementById('wishList');
+  if(!wishes.length && !pendingWish){ box.innerHTML = '<p class="wish-empty">还没有人许愿，来当第一个吧。</p>'; return; }
+  box.innerHTML = wishes.map(function(it){
+    var d = new Date(it.created_at);
+    var date = (d.getMonth()+1) + '-' + d.getDate();
+    var excerpt = (it.body || '').split('\n')[0];
+    return '<div class="wish-item"><h4>' + escHtml(it.title) + '</h4>'
+      + (excerpt ? '<p>' + escHtml(excerpt) + '</p>' : '')
+      + '<span>' + date + ' · ' + escHtml(it.user || '') + ' 许的愿</span></div>';
+  }).join('');
+  if(pendingWish){
+    var found = wishes.some(function(it){ return it.title === pendingWish.topic; });
+    if(found){ pendingWish = null; savePendingWish(); }
+    else { renderPendingWish(); }
+  }
+}
+function fetchTimeout(url, ms){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var timer = setTimeout(function(){ if(!done){ done = true; reject(new Error('timeout')); } }, ms);
+    fetch(url, { cache: 'no-store' }).then(function(r){
+      if(!done){ done = true; clearTimeout(timer); resolve(r); }
+    }, function(e){
+      if(!done){ done = true; clearTimeout(timer); reject(e); }
+    });
+  });
+}
 function loadWishes(){
   var box = document.getElementById('wishList');
-  fetch('https://api.github.com/repos/chenbinghuilove/daily-briefing/issues?state=open&per_page=20&_=' + Date.now(), { cache: 'no-store' })
+  // 先走中转读列表（手机直连 api.github.com 不稳），失败再直连兜底
+  fetchTimeout(WISH_WORKER + '?_=' + Date.now(), 8000)
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
-    .then(function(items){
-      var wishes = items.filter(function(it){ return it.title.indexOf('【许愿】') === 0; });
-      if(!wishes.length && !pendingWish){ box.innerHTML = '<p class="wish-empty">还没有人许愿，来当第一个吧。</p>'; return; }
-      box.innerHTML = wishes.map(function(it){
-        var t = it.title.replace('【许愿】', '');
-        var d = new Date(it.created_at);
-        var date = (d.getMonth()+1) + '-' + d.getDate();
-        var excerpt = (it.body || '').split('\n')[0];
-        return '<div class="wish-item"><h4>' + escHtml(t) + '</h4>'
-          + (excerpt ? '<p>' + escHtml(excerpt) + '</p>' : '')
-          + '<span>' + date + ' · ' + escHtml(it.user ? it.user.login : '') + ' 许的愿</span></div>';
-      }).join('');
-      if(pendingWish){
-        var found = wishes.some(function(it){ return it.title.replace('【许愿】', '') === pendingWish.topic; });
-        if(found){ pendingWish = null; }
-        else { renderPendingWish(); }
-      }
+    .then(function(j){
+      if(!j || !j.ok || !j.wishes) throw new Error('bad');
+      renderWishList(j.wishes);
     })
-    .catch(function(){ box.innerHTML = '<p class="wish-empty">许愿列表暂时加载不出来，刷新页面试试。</p>'; });
+    .catch(function(){
+      fetchTimeout('https://api.github.com/repos/chenbinghuilove/daily-briefing/issues?state=open&per_page=20&_=' + Date.now(), 8000)
+        .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(items){
+          var wishes = items.filter(function(it){ return it.title.indexOf('【许愿】') === 0; }).map(function(it){
+            return { title: it.title.replace('【许愿】', ''), body: it.body || '', created_at: it.created_at, user: it.user ? it.user.login : '' };
+          });
+          renderWishList(wishes);
+        })
+        .catch(function(){
+          // 列表拉不到时，别把刚许的愿刷没了
+          if(pendingWish){ box.innerHTML = ''; renderPendingWish(); }
+          else { box.innerHTML = '<p class="wish-empty">许愿列表暂时加载不出来，刷新页面试试。</p>'; }
+        });
+    });
 }
 function copyText(text, msg){
   function done(){ toast(msg || '已复制'); }

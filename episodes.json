@@ -1,6 +1,77 @@
 {
   "episodes": [
     {
+      "id": "ep5",
+      "num": 5,
+      "title": "第五期：末日叙事，是最蠢的营销？",
+      "date": "12-21",
+      "duration": "4:25",
+      "durationSecs": 265,
+      "audio": "episodes/2026-12-21.mp3",
+      "desc": "巴黎论坛上 Jordan 点名 Altman 与 Amodei、LeCun 称末日叙事是最蠢的营销；对照 Amodei 的种植物比喻与 Hassabis 的奇点山麓说。",
+      "search": "第五期 末日叙事 最蠢的营销 LeCun Jordan Amodei Hassabis 巴黎",
+      "hint": "三场都是 2026 年 12 月的公开讲话与访谈，中文精读在下面，报道与原视频链接在每篇末尾。",
+      "articles": [
+        {
+          "id": "r11",
+          "title": "1. 巴黎开炮：末日叙事是最蠢的营销",
+          "byline": "Michael I. Jordan、Yann LeCun · 巴黎 AI 前沿峰会 · 2026-12-12/13，Futurism 12-15 报道",
+          "paras": [
+            "2026 年 12 月 12 日到 13 日那个周末，巴黎 AI 前沿峰会上，伯克利计算机科学家 Michael I. Jordan（不是篮球运动员）与图灵奖得主 Yann LeCun 同台。Jordan 点名 Sam Altman 与 Dario Amodei，说研究者对 AI 方向其实兴奋，却被头条和「那些 Sam Altman 们、Dario 们」弄得很烦；他说他们不是这个领域的思想领袖，而是把领域抓过去为自己所用。",
+            "LeCun 没有点名，冲着话术去：告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，是最蠢的营销。这戳的是一个悖论——警告越强，产品显得越强，到底是真担心还是抬价。需注意：这段话目前主要来自媒体报道与网上流传片段，未见主办方完整官方录像，Futurism 标题里的「charlatans」是媒体措辞，不是两位科学家的原话。截至 12 月 15 日报道时，OpenAI 与 Anthropic 未公开回应。"
+          ],
+          "quote": {
+            "en": "It's also the stupidest marketing campaign to tell people, 'oh, we have the most powerful technology ever, but… it will kill you all and perhaps take your job before that.'",
+            "zh": "告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，这是最蠢的营销。"
+          },
+          "origHtml": "报道：<a href=\"https://nycdatascience.com/learn/jordan-lecun-altman-amodei-paris-panel/\">NYC Data Science Academy 梳理（含 Futurism 出处）</a> · <a href=\"https://www.nacionale.com/en/articles/what-did-yann-lecun-michael-jordan-say-about-sam-altman-dario-amodei-paris-panel\">Nacionale</a>",
+          "cardTitle": "LeCun：末日叙事是最蠢的营销",
+          "grad": "#7A2E2A",
+          "char": "炮",
+          "source": "巴黎 AI 前沿峰会 · 精读",
+          "search": "LeCun Jordan 巴黎 末日叙事 营销 Altman Amodei"
+        },
+        {
+          "id": "r12",
+          "title": "2. Amodei：像种植物，不是造桥",
+          "byline": "Dario Amodei · CBS《60 Minutes》· 2026-12-13 播出",
+          "paras": [
+            "被点名的 Amodei 同一周上了 CBS《60 Minutes》（12 月 13 日播出）。他说大模型不是设计一座桥，更像种一株植物：大量数据喂进去，系统自组织生长，我们并不知道内部如何工作。芯片与软件出身的人容易把安全当工程问题、以为找到漏洞修掉就行；他认为没有哪一个具体漏洞，问题在于这是一项更复杂、更不可预测的技术。",
+            "他还把话题拉回生物学：Anthropic 有一支 50 到 100 人的生物学团队，组建约一年，用模型筛查人类基因组，寻找新的基因编辑与基因修复机制；他说现在终于到了能真正在生物学上取得进展的阶段。警告与希望在他这里是同一枚硬币：因为系统是长出来的，所以既可能开花，也可能失控。"
+          ],
+          "quote": {
+            "en": "It's a little bit more like growing a plant than it is like designing a bridge.",
+            "zh": "它更像种一株植物，而不是设计一座桥。"
+          },
+          "origHtml": "访谈梳理：<a href=\"https://ai4s.fyi/interviews/anthropic-amodei-60-minutes-biology-rare-disease\">AI4S.fyi</a> · <a href=\"https://coincamps.ai/article/n19090\">中文梳理</a>",
+          "cardTitle": "Amodei：像种植物，不是造桥",
+          "grad": "#2F5D3A",
+          "char": "植",
+          "source": "Dario Amodei · 访谈精读",
+          "search": "Amodei 60 Minutes 种植物 造桥 生物学 基因组"
+        },
+        {
+          "id": "r13",
+          "title": "3. Hassabis：奇点的山麓，还没到山顶",
+          "byline": "Demis Hassabis · MIT 与校长 Sally Kornbluth 对话 · 2026-12-03，视频 12-08 发布",
+          "paras": [
+            "Google DeepMind 的 Demis Hassabis 12 月 3 日在 MIT 与校长 Sally Kornbluth 对话（视频 12 月 8 日发布）。他说我们处在奇点的山麓，距 AGI 也许只有几年。他解释今年 8 月卸下 DeepMind 日常 CEO、转任主席：经营 DeepMind 已 16 年，它成了 Google 的心脏，但日常管理把他带离科学，他想把时间留给战略、哲学与治理。",
+            "他同时踩刹车：今天的系统还不算 AGI，表现不稳定、缺乏真正的发明——能解数学题不等于能提出全新猜想。他估计 AI 影响至少是工业革命的 10 倍、速度也快 10 倍，变化压缩在十年而非一百年。放在一起看：LeCun 与 Jordan 问话语权，Amodei 答技术性质，Hassabis 站中间——山麓已到，山顶未到。"
+          ],
+          "quote": {
+            "en": "We're in the foothills of the singularity, maybe we're just a few years out now from AGI.",
+            "zh": "我们处在奇点的山麓，距离 AGI 也许只有几年。"
+          },
+          "origHtml": "活动页：<a href=\"https://bcs.mit.edu/events/demis-hassabis-conversation-mit-president-sally-kornbluth\">MIT Brain and Cognitive Sciences</a> · 梳理：<a href=\"https://aifrontierpost.com/articles/hassabis-mit-interview-why-he-left-deepmind-ceo-role/\">AI Frontier Post</a>",
+          "cardTitle": "Hassabis：奇点的山麓",
+          "grad": "#B45309",
+          "char": "麓",
+          "source": "Demis Hassabis · 访谈精读",
+          "search": "Hassabis MIT 奇点山麓 AGI DeepMind 十六年"
+        }
+      ]
+    },
+    {
       "id": "ep4",
       "num": 4,
       "title": "第四期：马斯克说，我们已经进入奇点",

@@ -284,7 +284,7 @@
   <div class="topbar">
     <div class="brand">
       <span class="brand-left"><span class="brand-logo"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></span><span class="brand-text"><h1>小破屋播客</h1><span class="tagline">每天一期 · AI 大佬博文播报</span></span></span>
-      <span class="date">2026-12-19 · 周六</span>
+      <span class="date" id="topDate"></span>
     </div>
     <label class="search">
       <svg width="18" height="18"><use href="#i-search"/></svg>
@@ -347,7 +347,7 @@
   <div class="cover-wrap"><div class="big"><svg viewBox="0 0 600 600"><use href="#coverArt"/></svg></div></div>
   <div class="p-title">
     <h2>加载中…</h2>
-    <p>小破屋播客 · 12-19</p>
+    <p id="playerSub">小破屋播客</p>
   </div>
   <div class="p-progress">
     <div class="track" id="seekTrack"><i id="seekFill"></i></div>
@@ -369,7 +369,7 @@
   </div>
   <div class="p-actions">
     <button class="act" id="favBtn" onclick="toggleFav()"><svg><use href="#i-heart"/></svg>收藏</button>
-    <a class="act" href="episodes/2026-12-19.mp3" download><svg><use href="#i-dl"/></svg>下载</a>
+    <a class="act" id="dlLink" href="#" download><svg><use href="#i-dl"/></svg>下载</a>
     <button class="act" onclick="sharePage()"><svg><use href="#i-share"/></svg>分享</button>
     <a class="act" href="https://github.com/chenbinghuilove/daily-briefing/issues"><svg><use href="#i-comment"/></svg>评论</a>
   </div>
@@ -427,6 +427,8 @@ function loadEpisode(id){
   currentEp = id;
   if(!same){ audio.src = ep.src; }
   document.querySelector('.p-title h2').textContent = ep.title;
+  document.getElementById('playerSub').textContent = '小破屋播客 · ' + ep.date;
+  document.getElementById('dlLink').href = ep.src;
   document.querySelector('.p-top .t span').textContent = ep.ep;
   document.getElementById('durTime').textContent = ep.dur;
   document.querySelector('#miniPlayer .info h4').textContent = ep.title;
@@ -807,6 +809,12 @@ function doSearch(){
 }
 document.getElementById('searchInput').addEventListener('input', doSearch);
 document.getElementById('searchInput').addEventListener('search', doSearch);
+(function(){
+  var n = new Date(), pad = function(x){ return (x < 10 ? '0' : '') + x; };
+  document.getElementById('topDate').textContent =
+    n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()) +
+    ' · 周' + '日一二三四五六'[n.getDay()];
+})();
 loadWishes();
 loadEpisodes();
 </script>

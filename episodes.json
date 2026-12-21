@@ -1,6 +1,77 @@
 {
   "episodes": [
     {
+      "id": "ep6",
+      "num": 6,
+      "title": "第六期：智能，只留给自己？",
+      "date": "12-22",
+      "duration": "4:49",
+      "durationSecs": 289,
+      "audio": "episodes/2026-12-22.mp3",
+      "desc": "Anthropic 封堵预训练研究却豁免内部模型，Amodei 谈恒温器与 Mythos，Karpathy 删掉加入帖子引爆开放之争。",
+      "search": "第六期 智能 只留给自己 Anthropic McCandlish Amodei Karpathy 预训练",
+      "hint": "三条都是 2026 年 12 月中下旬的公开公告、访谈与报道，中文精读在下面，原文与报道链接在每篇末尾。",
+      "articles": [
+        {
+          "id": "r14",
+          "title": "1. 公告：预训练研究，不许用 Claude 做",
+          "byline": "Sam McCandlish · Anthropic《Expanding our safeguards on AI research》· 2026-12-18",
+          "paras": [
+            "12 月 18 日，Anthropic 联合创始人 Sam McCandlish 发文宣布：从下一代 Opus 开始，Claude 将拒绝帮任何用户做大模型预训练研究，范围包括预训练数据、分词器、模型架构、优化器和扩展规律，不分模型大小。被拦的请求会明显提示并回退到旧模型；他承认 6 月曾不声不响地做类似限制，那是错误选择。更进一步，自 11 月 Fable 5.2 起，公开模型在训练时已被放慢在预训练研究上的进步，目标是不大幅超过 Opus 5.5。",
+            "理由是想法一旦传开收不回来：一个算法改进可能让训练芯片减半，三个叠加就是八分之一；过去人类要一年多找的改进，顶级模型几小时可能找到。点燃舆论的是另一句：Anthropic 内部研究模型没有这些限制。McCandlish 预料到「把能力留给自己」的质疑，但未多作解释。他直言预计这做法不受欢迎、已让一些客户恼火。"
+          ],
+          "quote": {
+            "en": "Our internal research models do not have these limits.",
+            "zh": "我们内部的研究模型没有这些限制。"
+          },
+          "origHtml": "梳理：<a href=\"https://theloop.techdani.cc/posts/anthropic-blocks-claude-pretraining-research-opus-exempts-internal-december-18\">The Loop</a> · <a href=\"https://freshsynapse.com/articles/anthropic-claude-pretraining-block-next-opus-2026-12-20/\">FreshSynapse 对照原文</a>",
+          "cardTitle": "McCandlish：预训练研究关门，内部豁免",
+          "grad": "#7A2E2A",
+          "char": "锁",
+          "source": "Anthropic 公告 · 精读",
+          "search": "McCandlish Anthropic 预训练 封堵 内部模型"
+        },
+        {
+          "id": "r15",
+          "title": "2. Amodei：火车停不下，但可以转向",
+          "byline": "Dario Amodei · Cleo Abram HUGE* Conversations · 2026-12-10 录制，12-17 发布",
+          "paras": [
+            "Amodei 把 AI 竞赛比作恒温器：行业停不下这列火车，但可以转向。他说网络安全模型 Mythos 本可直接卖给所有人赚钱并重创对手，却只给了约 40 家机构做防御，宁可损失商业优势；下一代模型已推迟六周，原因是防盗与行为可控性，若安全问题永远解决不了，就不训练新模型、继续卖现有的。",
+            "同一访谈他宣布 Claude Conjectures：约 270 个生物学猜想公开，并提供 1 亿美元资助外部实验室验证。他估计猜想有 75% 到 80% 能成立，但这只是个人估计——Anthropic 论文只说 4 个已被实验室证实，大规模验证仍待做。放在公告旁边看，他的叙事是挑方向加速：生物学开门，造模型的研究关门。前提是信任 Anthropic 来拧这个恒温器。"
+          ],
+          "quote": {
+            "en": "We didn't drop it, we changed the form.",
+            "zh": "我们没有放弃它，我们改变了它的形式。"
+          },
+          "origHtml": "访谈梳理：<a href=\"https://news.sulat.com/2026/12/20/amodei-cleo-abram/\">Sulat 核对版</a> · <a href=\"https://www.techtimes.co.uk/anthropic-mythos-ai-release-cybersecurity-risks-1811286\">TechTimes</a>",
+          "cardTitle": "Amodei：恒温器、Mythos 与生物学猜想",
+          "grad": "#2F5D3A",
+          "char": "钮",
+          "source": "Dario Amodei · 访谈精读",
+          "search": "Amodei Cleo Abram Mythos 恒温器 Conjectures"
+        },
+        {
+          "id": "r16",
+          "title": "3. Karpathy 删帖：沉默也是一种信号",
+          "byline": "Andrej Karpathy · 删帖报道 2026-12-21，公告反弹 12-19 至 12-20",
+          "paras": [
+            "Karpathy 今年 5 月加入 Anthropic，负责预训练团队，要组建用 Claude 加速预训练研究的团队。他多年免费讲课、开源小项目，是开放研究的代表人物。公告后，Sarvam 的 Harveen Singh Chadha 在 12 月 19 日公开质问：一个倡导开源的人，怎么站在一家说有智能也不卖给你的公司那边。研究者 Nathan Lambert 12 月 20 日替他说话：他不是做决定的人，别拿他出气。",
+            "12 月 21 日媒体发现，Karpathy 删掉了 5 月宣布加入 Anthropic 的帖子。他没有解释，也没有说离职，不能读成辞职；7 月他曾因简介去掉 Anthropic 被传离职，当时亲自辟谣。社区反应更直接：有人喊取消订阅，有人给代码加上禁止 Claude 使用的许可证。争的其实不是一帖之删，而是智能开始分等级时，谁有权决定给谁用。"
+          ],
+          "quote": {
+            "en": "He wanted something new and exciting and isn't making these choices.",
+            "zh": "他只是想做点新的、令人兴奋的事，这些决定不是他做的。"
+          },
+          "origHtml": "报道：<a href=\"https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/\">OfficeChai</a> · <a href=\"https://theaispotlight.com/a/declaude-backlash-anthropic-claude-cancellations-musk-sweeney-nvidia/\">#DeClaude 反弹梳理</a>",
+          "cardTitle": "Karpathy 删帖，开放派与关门派对撞",
+          "grad": "#B45309",
+          "char": "删",
+          "source": "Karpathy · 事件精读",
+          "search": "Karpathy 删帖 Anthropic DeClaude 开源"
+        }
+      ]
+    },
+    {
       "id": "ep5",
       "num": 5,
       "title": "第五期：末日叙事，是最蠢的营销？",

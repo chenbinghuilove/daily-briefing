@@ -153,7 +153,8 @@
   .player .p-title h2{font-family:var(--serif);font-size:21px;margin:0 0 4px;line-height:1.4;}
   .player .p-title p{font-size:13px;color:var(--muted);margin:0;}
   .player .p-progress{padding:22px 28px 0;}
-  .player .p-progress .track{height:5px;background:#E7E1D3;border-radius:99px;position:relative;cursor:pointer;}
+  .player .p-progress .track{height:5px;background:#E7E1D3;border-radius:99px;position:relative;cursor:pointer;touch-action:none;}
+  .player .p-progress .track::before{content:"";position:absolute;left:0;right:0;top:-16px;bottom:-16px;}
   .player .p-progress .track i{position:absolute;left:0;top:0;bottom:0;background:var(--ox);border-radius:99px;width:0%;}
   .player .p-progress .track::after{content:"";position:absolute;top:50%;width:14px;height:14px;background:#FFFDF8;border:2px solid var(--ox);border-radius:50%;transform:translate(-50%,-50%);left:var(--knob,0%);}
   .player .p-progress .times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px;}
@@ -555,14 +556,16 @@ function cycleSpeed(){
 function updateProgress(){
   var d = audio.duration || (EPISODES[currentEp] ? EPISODES[currentEp].durationSecs : 0), c = audio.currentTime || 0;
   var pct = d ? (c / d * 100) : 0;
-  document.getElementById('seekFill').style.width = pct + '%';
-  document.getElementById('seekTrack').style.setProperty('--knob', pct + '%');
+  if(!window.scrubbing){
+    document.getElementById('seekFill').style.width = pct + '%';
+    document.getElementById('seekTrack').style.setProperty('--knob', pct + '%');
+    document.getElementById('curTime').textContent = fmt(c);
+  }
   if(DATA && currentEp === DATA.episodes[0].id){
     document.getElementById('recentBar').style.width = pct + '%';
     document.getElementById('recentTime').textContent = c > 1 ? ('已听 ' + fmt(c) + ' / 全长 ' + fmt(d)) : ('未开始 · 全长 ' + fmt(d));
   }
   document.getElementById('miniBar').style.width = pct + '%';
-  document.getElementById('curTime').textContent = fmt(c);
   document.getElementById('durTime').textContent = fmt(d);
   if(c > 1 && !hasPlayed){ hasPlayed = true; showMini(); }
 }
@@ -765,11 +768,37 @@ audio.addEventListener('ended', function(){
   toast('本期播完了');
 });
 document.getElementById('volRange').addEventListener('input', function(e){ audio.volume = parseFloat(e.target.value); });
-document.getElementById('seekTrack').addEventListener('click', function(e){
-  var r = e.currentTarget.getBoundingClientRect();
-  var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-  if(audio.duration){ audio.currentTime = ratio * audio.duration; }
+var scrubbing = false;
+function seekRatio(e){
+  var r = document.getElementById('seekTrack').getBoundingClientRect();
+  return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+}
+function previewSeek(ratio){
+  var pct = ratio * 100;
+  document.getElementById('seekFill').style.width = pct + '%';
+  document.getElementById('seekTrack').style.setProperty('--knob', pct + '%');
+  var d = audio.duration || (EPISODES[currentEp] ? EPISODES[currentEp].durationSecs : 0);
+  if(d) document.getElementById('curTime').textContent = fmt(ratio * d);
+}
+var seekTrackEl = document.getElementById('seekTrack');
+seekTrackEl.addEventListener('pointerdown', function(e){
+  scrubbing = true;
+  try { seekTrackEl.setPointerCapture(e.pointerId); } catch(err){}
+  previewSeek(seekRatio(e));
+  e.preventDefault();
 });
+seekTrackEl.addEventListener('pointermove', function(e){
+  if(scrubbing) previewSeek(seekRatio(e));
+});
+function endScrub(e){
+  if(!scrubbing) return;
+  scrubbing = false;
+  var ratio = seekRatio(e);
+  if(audio.duration){ audio.currentTime = ratio * audio.duration; }
+  updateProgress();
+}
+seekTrackEl.addEventListener('pointerup', endScrub);
+seekTrackEl.addEventListener('pointercancel', endScrub);
 function doSearch(){
   var q = document.getElementById('searchInput').value.trim().toLowerCase();
   document.querySelectorAll('[data-title]').forEach(function(el){

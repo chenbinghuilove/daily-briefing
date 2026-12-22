@@ -61,5 +61,14 @@
     <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-22.mp3" length="4653668" type="audio/mpeg" />
     <itunes:duration>4:49</itunes:duration>
   </item>
+  <item>
+    <title>第七期：最强的智能，先给谁用？</title>
+    <link>https://chenbinghuilove.github.io/daily-briefing/</link>
+    <description>同一天里，OpenAI 把最强模型放进邀请制 Voyager，Anthropic 公开卖 Opus 5.6 却锁住高风险问题，LeCun 写信说危险是少数公司控制信息食谱。前沿智能开始分层。</description>
+    <pubDate>Wed, 23 Dec 2026 07:00:00 +0800</pubDate>
+    <guid isPermaLink="false">daily-briefing-2026-12-23-ep07</guid>
+    <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-23.mp3" length="3963620" type="audio/mpeg" />
+    <itunes:duration>4:06</itunes:duration>
+  </item>
 </channel>
 </rss>

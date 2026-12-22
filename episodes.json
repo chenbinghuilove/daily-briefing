@@ -1,413 +1,484 @@
 {
-  "episodes": [
+ "episodes": [
+  {
+   "id": "ep7",
+   "num": 7,
+   "title": "第七期：最强的智能，先给谁用？",
+   "date": "12-23",
+   "duration": "4:06",
+   "durationSecs": 246,
+   "audio": "episodes/2026-12-23.mp3",
+   "desc": "同一天里，OpenAI 把最强模型放进邀请制，Anthropic 公开卖新模型却锁住高风险问题，LeCun 写信说危险是少数公司控制信息食谱。",
+   "search": "第七期 最强的智能 先给谁用 OpenAI Voyager GPT-Ada Anthropic Opus 5.6 LeCun 开放模型",
+   "hint": "三条都是 2026 年 12 月 21 日的公开公告与公开信，中文精读在下面，原文与报道链接在每篇末尾。",
+   "articles": [
     {
-      "id": "ep6",
-      "num": 6,
-      "title": "第六期：智能，只留给自己？",
-      "date": "12-22",
-      "duration": "4:49",
-      "durationSecs": 289,
-      "audio": "episodes/2026-12-22.mp3",
-      "desc": "Anthropic 封堵预训练研究却豁免内部模型，Amodei 谈恒温器与 Mythos，Karpathy 删掉加入帖子引爆开放之争。",
-      "search": "第六期 智能 只留给自己 Anthropic McCandlish Amodei Karpathy 预训练",
-      "hint": "三条都是 2026 年 12 月中下旬的公开公告、访谈与报道，中文精读在下面，原文与报道链接在每篇末尾。",
-      "articles": [
-        {
-          "id": "r14",
-          "title": "1. 公告：预训练研究，不许用 Claude 做",
-          "byline": "Sam McCandlish · Anthropic《Expanding our safeguards on AI research》· 2026-12-18",
-          "paras": [
-            "12 月 18 日，Anthropic 联合创始人 Sam McCandlish 发文宣布：从下一代 Opus 开始，Claude 将拒绝帮任何用户做大模型预训练研究，范围包括预训练数据、分词器、模型架构、优化器和扩展规律，不分模型大小。被拦的请求会明显提示并回退到旧模型；他承认 6 月曾不声不响地做类似限制，那是错误选择。更进一步，自 11 月 Fable 5.2 起，公开模型在训练时已被放慢在预训练研究上的进步，目标是不大幅超过 Opus 5.5。",
-            "理由是想法一旦传开收不回来：一个算法改进可能让训练芯片减半，三个叠加就是八分之一；过去人类要一年多找的改进，顶级模型几小时可能找到。点燃舆论的是另一句：Anthropic 内部研究模型没有这些限制。McCandlish 预料到「把能力留给自己」的质疑，但未多作解释。他直言预计这做法不受欢迎、已让一些客户恼火。"
-          ],
-          "quote": {
-            "en": "Our internal research models do not have these limits.",
-            "zh": "我们内部的研究模型没有这些限制。"
-          },
-          "origHtml": "梳理：<a href=\"https://theloop.techdani.cc/posts/anthropic-blocks-claude-pretraining-research-opus-exempts-internal-december-18\">The Loop</a> · <a href=\"https://freshsynapse.com/articles/anthropic-claude-pretraining-block-next-opus-2026-12-20/\">FreshSynapse 对照原文</a>",
-          "cardTitle": "McCandlish：预训练研究关门，内部豁免",
-          "grad": "#7A2E2A",
-          "char": "锁",
-          "source": "Anthropic 公告 · 精读",
-          "search": "McCandlish Anthropic 预训练 封堵 内部模型"
-        },
-        {
-          "id": "r15",
-          "title": "2. Amodei：火车停不下，但可以转向",
-          "byline": "Dario Amodei · Cleo Abram HUGE* Conversations · 2026-12-10 录制，12-17 发布",
-          "paras": [
-            "Amodei 把 AI 竞赛比作恒温器：行业停不下这列火车，但可以转向。他说网络安全模型 Mythos 本可直接卖给所有人赚钱并重创对手，却只给了约 40 家机构做防御，宁可损失商业优势；下一代模型已推迟六周，原因是防盗与行为可控性，若安全问题永远解决不了，就不训练新模型、继续卖现有的。",
-            "同一访谈他宣布 Claude Conjectures：约 270 个生物学猜想公开，并提供 1 亿美元资助外部实验室验证。他估计猜想有 75% 到 80% 能成立，但这只是个人估计——Anthropic 论文只说 4 个已被实验室证实，大规模验证仍待做。放在公告旁边看，他的叙事是挑方向加速：生物学开门，造模型的研究关门。前提是信任 Anthropic 来拧这个恒温器。"
-          ],
-          "quote": {
-            "en": "We didn't drop it, we changed the form.",
-            "zh": "我们没有放弃它，我们改变了它的形式。"
-          },
-          "origHtml": "访谈梳理：<a href=\"https://news.sulat.com/2026/12/20/amodei-cleo-abram/\">Sulat 核对版</a> · <a href=\"https://www.techtimes.co.uk/anthropic-mythos-ai-release-cybersecurity-risks-1811286\">TechTimes</a>",
-          "cardTitle": "Amodei：恒温器、Mythos 与生物学猜想",
-          "grad": "#2F5D3A",
-          "char": "钮",
-          "source": "Dario Amodei · 访谈精读",
-          "search": "Amodei Cleo Abram Mythos 恒温器 Conjectures"
-        },
-        {
-          "id": "r16",
-          "title": "3. Karpathy 删帖：沉默也是一种信号",
-          "byline": "Andrej Karpathy · 删帖报道 2026-12-21，公告反弹 12-19 至 12-20",
-          "paras": [
-            "Karpathy 今年 5 月加入 Anthropic，负责预训练团队，要组建用 Claude 加速预训练研究的团队。他多年免费讲课、开源小项目，是开放研究的代表人物。公告后，Sarvam 的 Harveen Singh Chadha 在 12 月 19 日公开质问：一个倡导开源的人，怎么站在一家说有智能也不卖给你的公司那边。研究者 Nathan Lambert 12 月 20 日替他说话：他不是做决定的人，别拿他出气。",
-            "12 月 21 日媒体发现，Karpathy 删掉了 5 月宣布加入 Anthropic 的帖子。他没有解释，也没有说离职，不能读成辞职；7 月他曾因简介去掉 Anthropic 被传离职，当时亲自辟谣。社区反应更直接：有人喊取消订阅，有人给代码加上禁止 Claude 使用的许可证。争的其实不是一帖之删，而是智能开始分等级时，谁有权决定给谁用。"
-          ],
-          "quote": {
-            "en": "He wanted something new and exciting and isn't making these choices.",
-            "zh": "他只是想做点新的、令人兴奋的事，这些决定不是他做的。"
-          },
-          "origHtml": "报道：<a href=\"https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/\">OfficeChai</a> · <a href=\"https://theaispotlight.com/a/declaude-backlash-anthropic-claude-cancellations-musk-sweeney-nvidia/\">#DeClaude 反弹梳理</a>",
-          "cardTitle": "Karpathy 删帖，开放派与关门派对撞",
-          "grad": "#B45309",
-          "char": "删",
-          "source": "Karpathy · 事件精读",
-          "search": "Karpathy 删帖 Anthropic DeClaude 开源"
-        }
-      ]
+     "id": "r17",
+     "title": "1. OpenAI：最强的模型，先进包间",
+     "byline": "OpenAI《Introducing OpenAI Voyager and GPT-Ada》· 2026-12-21",
+     "paras": [
+      "12 月 21 日，OpenAI 推出 Voyager 计划：不再把最前沿的模型直接发给所有人，而是先给一小批受邀的公司和研究机构，访问按问题审批——先说明想解决什么、需要什么能力，合适才开门。第一个模型叫 GPT-Ada，以 Ada Lovelace 命名，已点名的伙伴包括 AMD、Shopify、Epic Games 等。价格未公布，普通用户何时能用也没有日期，它不在 ChatGPT 里。",
+      "能力数字都来自 OpenAI 自报、尚无独立验证：给一份文字规格从零设计 64 位 RISC-V 处理器核心，90% 的设计在所有留出测试上赢过参考核心；约 70 个 GPT-Ada 智能体在一名工程师少量指导下，两天写出超过 37.5 万行代码的 JavaScript 引擎，已在内部使用。按 OpenAI 的分级，GPT-Ada 在网络安全上达到 Critical、生物化学与 AI 自我改进达到 High。方向很清楚：前沿能力先给伙伴，后给大众。"
+     ],
+     "quote": {
+      "en": "Voyager gives a small group of partners access to emerging AI capabilities.",
+      "zh": "Voyager 让一小批伙伴先用上正在浮现的 AI 能力。"
+     },
+     "origHtml": "公告：<a href=\"https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596\">OpenAI 开发者社区公告</a> · <a href=\"https://www.thedailystar.net/news/technology/news/openai-launches-voyager-ai-program-select-partners-4366931\">The Daily Star 报道</a>",
+     "cardTitle": "Voyager：邀请制的前沿模型",
+     "grad": "#2F5D3A",
+     "char": "邀",
+     "source": "OpenAI 公告 · 精读",
+     "search": "OpenAI Voyager GPT-Ada 邀请制"
     },
     {
-      "id": "ep5",
-      "num": 5,
-      "title": "第五期：末日叙事，是最蠢的营销？",
-      "date": "12-21",
-      "duration": "4:25",
-      "durationSecs": 265,
-      "audio": "episodes/2026-12-21.mp3",
-      "desc": "巴黎论坛上 Jordan 点名 Altman 与 Amodei、LeCun 称末日叙事是最蠢的营销；对照 Amodei 的种植物比喻与 Hassabis 的奇点山麓说。",
-      "search": "第五期 末日叙事 最蠢的营销 LeCun Jordan Amodei Hassabis 巴黎",
-      "hint": "三场都是 2026 年 12 月的公开讲话与访谈，中文精读在下面，报道与原视频链接在每篇末尾。",
-      "articles": [
-        {
-          "id": "r11",
-          "title": "1. 巴黎开炮：末日叙事是最蠢的营销",
-          "byline": "Michael I. Jordan、Yann LeCun · 巴黎 AI 前沿峰会 · 2026-12-12/13，Futurism 12-15 报道",
-          "paras": [
-            "2026 年 12 月 12 日到 13 日那个周末，巴黎 AI 前沿峰会上，伯克利计算机科学家 Michael I. Jordan（不是篮球运动员）与图灵奖得主 Yann LeCun 同台。Jordan 点名 Sam Altman 与 Dario Amodei，说研究者对 AI 方向其实兴奋，却被头条和「那些 Sam Altman 们、Dario 们」弄得很烦；他说他们不是这个领域的思想领袖，而是把领域抓过去为自己所用。",
-            "LeCun 没有点名，冲着话术去：告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，是最蠢的营销。这戳的是一个悖论——警告越强，产品显得越强，到底是真担心还是抬价。需注意：这段话目前主要来自媒体报道与网上流传片段，未见主办方完整官方录像，Futurism 标题里的「charlatans」是媒体措辞，不是两位科学家的原话。截至 12 月 15 日报道时，OpenAI 与 Anthropic 未公开回应。"
-          ],
-          "quote": {
-            "en": "It's also the stupidest marketing campaign to tell people, 'oh, we have the most powerful technology ever, but… it will kill you all and perhaps take your job before that.'",
-            "zh": "告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，这是最蠢的营销。"
-          },
-          "origHtml": "报道：<a href=\"https://nycdatascience.com/learn/jordan-lecun-altman-amodei-paris-panel/\">NYC Data Science Academy 梳理（含 Futurism 出处）</a> · <a href=\"https://www.nacionale.com/en/articles/what-did-yann-lecun-michael-jordan-say-about-sam-altman-dario-amodei-paris-panel\">Nacionale</a>",
-          "cardTitle": "LeCun：末日叙事是最蠢的营销",
-          "grad": "#7A2E2A",
-          "char": "炮",
-          "source": "巴黎 AI 前沿峰会 · 精读",
-          "search": "LeCun Jordan 巴黎 末日叙事 营销 Altman Amodei"
-        },
-        {
-          "id": "r12",
-          "title": "2. Amodei：像种植物，不是造桥",
-          "byline": "Dario Amodei · CBS《60 Minutes》· 2026-12-13 播出",
-          "paras": [
-            "被点名的 Amodei 同一周上了 CBS《60 Minutes》（12 月 13 日播出）。他说大模型不是设计一座桥，更像种一株植物：大量数据喂进去，系统自组织生长，我们并不知道内部如何工作。芯片与软件出身的人容易把安全当工程问题、以为找到漏洞修掉就行；他认为没有哪一个具体漏洞，问题在于这是一项更复杂、更不可预测的技术。",
-            "他还把话题拉回生物学：Anthropic 有一支 50 到 100 人的生物学团队，组建约一年，用模型筛查人类基因组，寻找新的基因编辑与基因修复机制；他说现在终于到了能真正在生物学上取得进展的阶段。警告与希望在他这里是同一枚硬币：因为系统是长出来的，所以既可能开花，也可能失控。"
-          ],
-          "quote": {
-            "en": "It's a little bit more like growing a plant than it is like designing a bridge.",
-            "zh": "它更像种一株植物，而不是设计一座桥。"
-          },
-          "origHtml": "访谈梳理：<a href=\"https://ai4s.fyi/interviews/anthropic-amodei-60-minutes-biology-rare-disease\">AI4S.fyi</a> · <a href=\"https://coincamps.ai/article/n19090\">中文梳理</a>",
-          "cardTitle": "Amodei：像种植物，不是造桥",
-          "grad": "#2F5D3A",
-          "char": "植",
-          "source": "Dario Amodei · 访谈精读",
-          "search": "Amodei 60 Minutes 种植物 造桥 生物学 基因组"
-        },
-        {
-          "id": "r13",
-          "title": "3. Hassabis：奇点的山麓，还没到山顶",
-          "byline": "Demis Hassabis · MIT 与校长 Sally Kornbluth 对话 · 2026-12-03，视频 12-08 发布",
-          "paras": [
-            "Google DeepMind 的 Demis Hassabis 12 月 3 日在 MIT 与校长 Sally Kornbluth 对话（视频 12 月 8 日发布）。他说我们处在奇点的山麓，距 AGI 也许只有几年。他解释今年 8 月卸下 DeepMind 日常 CEO、转任主席：经营 DeepMind 已 16 年，它成了 Google 的心脏，但日常管理把他带离科学，他想把时间留给战略、哲学与治理。",
-            "他同时踩刹车：今天的系统还不算 AGI，表现不稳定、缺乏真正的发明——能解数学题不等于能提出全新猜想。他估计 AI 影响至少是工业革命的 10 倍、速度也快 10 倍，变化压缩在十年而非一百年。放在一起看：LeCun 与 Jordan 问话语权，Amodei 答技术性质，Hassabis 站中间——山麓已到，山顶未到。"
-          ],
-          "quote": {
-            "en": "We're in the foothills of the singularity, maybe we're just a few years out now from AGI.",
-            "zh": "我们处在奇点的山麓，距离 AGI 也许只有几年。"
-          },
-          "origHtml": "活动页：<a href=\"https://bcs.mit.edu/events/demis-hassabis-conversation-mit-president-sally-kornbluth\">MIT Brain and Cognitive Sciences</a> · 梳理：<a href=\"https://aifrontierpost.com/articles/hassabis-mit-interview-why-he-left-deepmind-ceo-role/\">AI Frontier Post</a>",
-          "cardTitle": "Hassabis：奇点的山麓",
-          "grad": "#B45309",
-          "char": "麓",
-          "source": "Demis Hassabis · 访谈精读",
-          "search": "Hassabis MIT 奇点山麓 AGI DeepMind 十六年"
-        }
-      ]
+     "id": "r18",
+     "title": "2. Anthropic：公开卖，但锁几个格子",
+     "byline": "Anthropic《Introducing Claude Opus 5.6 and Claude Sonnet 5.6》· 2026-12-21",
+     "paras": [
+      "同一天，Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，价格与 5.5 一模一样（Opus 每百万 token 输入 4 美元、输出 20 美元；Sonnet 为 2 美元和 10 美元），Sonnet 5.6 还成为免费用户的默认模型。假期期间（12 月 21 日至 1 月 3 日）付费用户用量上限最高翻倍。这是把新模型直接摆上货架，谁都能买。",
+      "但货架有些格子锁着：两个模型在生物、网络安全、密码学与大模型预训练研究上加了更强护栏，碰到这类请求会转回旧模型；Opus 5.6 甚至为加强防护推迟了发布。Anthropic 承认护栏目前偏保守、可能误伤正经工作，宁愿先严后松。一家先不卖、只邀请，一家公开卖、但有些问题不许问——骨子里是同一件事：前沿智能开始分层。"
+     ],
+     "quote": {
+      "en": "We would rather start too strict, and narrow the safeguards as we reduce false positives over time.",
+      "zh": "我们宁愿一开始太严，再随着误伤减少慢慢收窄护栏。"
+     },
+     "origHtml": "公告：<a href=\"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6\">Anthropic 官方发布页</a> · <a href=\"https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/\">MacRumors 报道</a>",
+     "cardTitle": "Opus 5.6：同价发布，护栏加码",
+     "grad": "#7A2E2A",
+     "char": "锁",
+     "source": "Anthropic 公告 · 精读",
+     "search": "Claude Opus 5.6 Sonnet 5.6 护栏 价格"
     },
     {
-      "id": "ep4",
-      "num": 4,
-      "title": "第四期：马斯克说，我们已经进入奇点",
-      "date": "12-20",
-      "duration": "4:35",
-      "durationSecs": 275,
-      "audio": "episodes/2026-12-20.mp3",
-      "desc": "本期来自听友许愿：马斯克最近的一次演讲。拆解他 12 月 6 日 Tim Pool 访谈《奇点已至》的五句话：奇点已至、全民史诗级收入、数十亿机器人、国债唯一的解、特斯拉转向机器人。",
-      "search": "第四期 马斯克 我们已经进入奇点 Tim Pool 全民史诗级收入 机器人 国债 Optimus",
-      "hint": "本期按听友许愿定制：原文是约 90 分钟的英文访谈视频，下面是中文精读，视频与报道链接在每篇末尾。",
-      "articles": [
-        {
-          "id": "r8",
-          "title": "1. 奇点已至，与全民史诗级收入",
-          "byline": "Elon Musk · The Tim Pool Show 访谈 · 2026-12-06 录制",
-          "paras": [
-            "2026 年 12 月 6 日，马斯克做客美国播客 The Tim Pool Show，聊了约 90 分钟，访谈标题就叫《奇点已至》（The Singularity is Here），12 月 7 日上线。这是他最近一次有完整实录、被中英文媒体广泛报道的长篇讲话。",
-            "主持人问是否已进入技术奇点，他回答：是的，我们已经在奇点里面了。理由是 AI 已开始递归自我改进，每轮循环越来越快；他说今年自己就被 AI 进展震撼了约六次，像脸上挨了一拳。他的意思不是某天突然天翻地覆，而是加速的过程已经开始。",
-            "他还提出「全民史诗级收入」：只保温饱的全民基本收入太保守，机器人把建房、食物、医疗成本压到极低后，普通人的实质生活水平将超过今天的亿万富翁，他预测五到十年内实现。要提醒的是，这是他的预测，不是已落地的政策；他自己也承认过渡期会相当难受。"
-          ],
-          "quote": {
-            "en": "Yeah, we're in the singularity.",
-            "zh": "是的，我们已经在奇点里面了。"
-          },
-          "origHtml": "原视频：<a href=\"https://www.youtube.com/watch?v=JtqP8AufO64\">YouTube《The Singularity is Here with Elon Musk》</a>",
-          "cardTitle": "马斯克：我们已经进入奇点",
-          "grad": "#7A2E2A",
-          "char": "奇",
-          "source": "Elon Musk · 访谈精读",
-          "search": "马斯克 奇点已至 Tim Pool 全民史诗级收入"
-        },
-        {
-          "id": "r9",
-          "title": "2. 数十亿台机器人，与国债唯一的解",
-          "byline": "Elon Musk · 同场访谈 · 路透社 2026-12-09 报道",
-          "paras": [
-            "他预测，十到十五年内全球会出现数十亿台机器人，超级智能总和远超全人类。到那时，一个人借助 AI Agent 就能开公司，网约车司机可以拥有 20 辆全天候运营的车，建筑工人管理一支 Optimus 队伍——工作从亲手干活，变成指挥机器干活。",
-            "最出圈的一句是关于美国国债：他说超级智能机器人是唯一不导致社会崩溃和破产的还债办法，逻辑是债务靠增长来还，而机器人带来的生产力爆发是唯一足够大的增长。路透社 12 月 9 日的报道专门引了这句话。同样，这只是他的判断，不是经济学界共识。"
-          ],
-          "quote": {
-            "en": "The only solution to the national debt that doesn't involve total societal collapse and bankruptcy, is superintelligence robots.",
-            "zh": "解决国债问题、又不导致社会全面崩溃和破产的唯一办法，是超级智能机器人。"
-          },
-          "origHtml": "报道：<a href=\"https://headlinesxtra.com/2026/12/09/elon-musk-ai-robots-national-debt-ageing-populations-singularity-2026/\">路透社 2026-12-09 报道（转引）</a>；中文编译：<a href=\"https://www.xueqiu.com/4156342760/420391876\">雪球</a>",
-          "cardTitle": "数十亿机器人与国债的解",
-          "grad": "#B45309",
-          "char": "机",
-          "source": "Elon Musk · 访谈精读",
-          "search": "马斯克 数十亿机器人 美国国债 超级智能"
-        },
-        {
-          "id": "r10",
-          "title": "3. 特斯拉转向机器人，奥特曼罕见同频",
-          "byline": "Elon Musk · 同场访谈 · 停产消息首见 2026 年 1 月财报会",
-          "paras": [
-            "落到他自己的公司：特斯拉重心从卖车转向自动驾驶与人形机器人，停产 Model S/X，把 Fremont 产线空间改装为第三代 Optimus 量产基地，目标年产一百万台；他还说 Cybercab 的利润约为 Cybertruck 的 10 倍。时间要校准：停产最早是 2026 年 1 月 29 日财报电话会宣布的，12 月访谈是重申并落实产线改造，不是新宣布。",
-            "有意思的是，同一个周末，Sam Altman 在 a16z Show 上也说人类正处在奇点前夜。一个说已经进去了，一个说站在门口，两人罕见同频。而这一周从刹车、立法到奇点已至，大佬们争的其实是同一件事：速度。"
-          ],
-          "quote": {
-            "en": "My prediction is to achieve 'epic income for everyone' within five to ten years.",
-            "zh": "我的预测是，五到十年内实现人人史诗级收入。"
-          },
-          "origHtml": "相关：<a href=\"https://www.teslaoracle.com/2026/12/12/cybercab-is-10-times-more-profitable-than-the-cybertruck-elon-musk-at-the-2026-tesla-shareholder-meeting/\">12 月 3 日特斯拉股东大会演讲报道</a>",
-          "cardTitle": "特斯拉转向机器人",
-          "grad": "#2F5D3A",
-          "char": "转",
-          "source": "Elon Musk · 访谈精读",
-          "search": "特斯拉 Optimus Model S X 停产 Cybercab 奥特曼 奇点前夜"
-        }
-      ]
-    },
-    {
-      "id": "ep3",
-      "num": 3,
-      "title": "第三期：这一周，大佬们都在谈刹车",
-      "date": "12-19",
-      "duration": "4:06",
-      "durationSecs": 246,
-      "audio": "episodes/2026-12-19-ep3.mp3",
-      "desc": "本期精读三篇：Amodei 开出五条前沿 AI 立法原则，OpenAI 向国会要一个联邦 AI 机构，TIME 把年度人物给了 Amodei。",
-      "search": "第三期 大佬们都在谈刹车 Amodei 立法原则 联邦 AI 机构 TIME 年度人物",
-      "hint": "三篇都是 2026 年 12 月的原文，中文精读在下面，原文与报道链接在每篇末尾。",
-      "articles": [
-        {
-          "id": "r5",
-          "title": "1. Amodei：给前沿定速的五条立法原则",
-          "byline": "Dario Amodei · Anthropic CEO · 2026-11-30",
-          "paras": [
-            "2026 年 11 月 30 日，Anthropic 首席执行官 Dario Amodei 发表《我们必须给前沿定速》第二部分，这是他 9 月呼吁放慢 AI 发展速度的续集。这一次，他把呼吁写成了五条立法建议：风险评估、强制测试与审计、嵌入式评估员、给递归自我改进设限速、给整个前沿划界。",
-            "五条原则的具体内容是：每次训练或内部部署新模型之前都要做风险评估，覆盖对齐、监控与安全风险，严重事故要公开披露；政府或其认可的第三方对前沿模型做强制测试与审计，测生物、网络安全、失控等国家安全风险，不合格的发布或训练可以被叫停；向每家前沿公司派驻评估员，给予大致相当于员工的权限，像银行监管员一样核查安全措施是否如其所言；给递归自我改进设一个限速，新模型诞生后先等六十到九十天，才能拿去帮着造下一代；由有资质的机构设定能力阈值与安全要求，能力跨过红线而安全没跟上的模型，不许训练、不许部署。",
-            "Amodei 也写了自家先做的部分。Anthropic 已经把下一代模型的预训练推迟了至少六周，从 11 月推到 1 月，主要为了有时间加固模型权重的安全防护和对齐质量；到 1 月如果还不满意，就继续推迟。另外，公司内部已经在试一条十四天的规矩：新模型训出来，先等十四天，再拿去帮着研发下一代。文章也承认，小规模的内部研发仍在继续，多少能抵消一部分延迟。",
-            "这篇文章的背景是 9 月那篇之后的一场官司：9 月 Amodei 呼吁放慢之后，付费订阅用户起诉了 Anthropic 等公司，指控它们约定放慢模型改进速度、违反美国竞争法，Anthropic 否认指控，法院尚未裁决。五条原则等于把“放慢”从一家公司的自愿选择，变成了他希望写进法律的东西。"
-          ],
-          "quote": {
-            "en": "I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.",
-            "zh": "但我确信，在这段最凶险的旅程上，我们不仅要朝正确的方向掌舵，还要慢下来，慢到足以安全通过。"
-          },
-          "origHtml": "原文：<a href=\"https://darioamodei.com/post/we-must-pace-the-frontier-part-2\">darioamodei.com/post/we-must-pace-the-frontier-part-2</a>",
-          "cardTitle": "Amodei：给前沿定速的五条原则",
-          "grad": "#2F5D3A",
-          "char": "慢",
-          "source": "Dario Amodei · 原文精读",
-          "search": "Amodei 给前沿定速 五条立法原则 递归自我改进 限速"
-        },
-        {
-          "id": "r6",
-          "title": "2. Altman：向国会要一个联邦 AI 机构",
-          "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-12-15",
-          "paras": [
-            "2026 年 12 月 15 日，OpenAI 首席执行官 Sam Altman 和总裁 Greg Brockman 去了华盛顿，当面向国会和特朗普政府提了一个建议：新建一个联邦 AI 机构，专门管最强大的那批系统。前一天，12 月 14 日，Altman 还在佛罗里达 G20 峰会间隙，跟各国领导人谈了同一套想法。",
-            "按 OpenAI 在备忘录和公司博文里的说法，这个机构要做四件事：给最强大的 AI 系统设定能力上限；检查 AI 是怎么开发的，可以自己查，也可以请独立专家查；设立安全检查点，开发者必须通过检查才能往更强的系统走；对达不到安全标准的开发者，要求先解决背后的风险再继续。机构的使命是双重的：防住 AI 带来的严重伤害，同时让技术的好处惠及所有人。OpenAI 还建议配一个对应的国际机构，各国一起制定共同的安全标准。",
-            "OpenAI 把这个提议的起点写成一句话：AI 只能以人类能控制的速度前进。这是 11 月 30 日 Altman 与 Brockman 那篇《人类必须保持对未来的控制》的续集：从提出两条行业原则，走到了向政府要一个有实权的机构。不过要说清楚，这目前还只是一个提议，没有法案，没有议员提案，也没有时间表，ChatGPT 用户今天什么都不会变。",
-            "同一天还有个配套动作。12 月 14 日，OpenAI 对齐负责人 Kai Chen 发了博文《在超级智能时代保持人类的理解》，说公司不追求完全的递归自我改进，还把内部一个缩写为 RSI、意思是递归自我改进的研究团队，改名叫“研究智能”，就是怕名字让人误会。提议建机构、改团队名字，两件事放一起看：这家最激进的公司，也在给自己系安全带。"
-          ],
-          "quote": {
-            "en": "AI should advance only as fast as people can control it.",
-            "zh": "AI 只能以人类能控制的速度前进。"
-          },
-          "origHtml": "报道：<a href=\"https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/\">Nextgov/FCW</a> · <a href=\"https://fedscoop.com/openai-proposes-federal-ai-regulatory-agency-with-international-companion/\">FedScoop</a>",
-          "cardTitle": "Altman：向国会要一个联邦 AI 机构",
-          "grad": "#B45309",
-          "char": "管",
-          "source": "OpenAI · 原文精读",
-          "search": "Altman 联邦 AI 机构 国会 华盛顿 安全检查点"
-        },
-        {
-          "id": "r7",
-          "title": "3. TIME 年度人物：Dario Amodei",
-          "byline": "TIME · 总编辑 Sam Jacobs · 封面故事 Billy Perrigo · 2026-12-10",
-          "paras": [
-            "2026 年 12 月 10 日，TIME 杂志宣布，二零二六年的年度人物是 Anthropic 联合创始人兼首席执行官 Dario Amodei。这是 TIME 连续第二年把年度人物给到 AI：上一年是被称作“AI 架构师”的一组科技领袖，今年则只给了 Amodei 一个人。总编辑 Sam Jacobs 在给读者的信里写，Amodei 开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛。",
-            "TIME 选他的理由，是一年里最大的新闻几乎都绕不开他：1 月他发表长文《技术的青春期》，2 月 Anthropic 与五角大楼就军事用途起争执，春天发布了有网络安全能力的 Mythos 模型，夏天卷入关于失控智能体的争论，11 月 19 日 Anthropic 在纳斯达克上市，募资八百一十亿美元，是有史以来最大的一次 IPO，TIME 说开盘估值大约一点五万亿美元；Claude 已经被一半以上的财富五百强公司使用。连预测市场都没猜到，揭晓前半小时，交易者给 Amodei 当选的概率还不到百分之十。",
-            "TIME 也特意说明，年度人物不是奖，是“最塑造这一年的人”，好坏都算。封面故事由记者 Billy Perrigo 执笔，基于两次对 Amodei 的深度采访，包括 11 月 30 日在 Anthropic 旧金山总部的一小时长谈，以及对四十多人的数十小时采访。文章里写，Amodei 如今身家大约二百八十亿美元，但比起钱，他更在意自己握住了这项技术的方向盘。",
-            "这篇报道里也有一个需要留意的细节：TIME 在文章中披露，Anthropic 的投资方包括 Salesforce，而 TIME 的老板正是 Salesforce 首席执行官 Marc Benioff。TIME 把这层关系写进了正文。Amodei 本人则在采访里说，AI 按他自己的说法，既可能治愈癌症，也可能毁灭所有人。Jacobs 的评语是：他是这个 AI 时代的先知，也集中体现了它的矛盾。"
-          ],
-          "quote": {
-            "en": "For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race, Dario Amodei is TIME's 2026 Person of the Year.",
-            "zh": "他开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛——Dario Amodei 是 TIME 二零二六年度人物。"
-          },
-          "origHtml": "报道：<a href=\"https://www.poynter.org/commentary/2026/times-interesting-choice-for-person-of-the-year/\">Poynter</a> · <a href=\"https://b2bnews.co.nz/articles/dario-amodei-time-person-of-the-year-2026/\">B2B News</a>",
-          "cardTitle": "TIME 年度人物：Amodei",
-          "grad": "#7A2E2A",
-          "char": "人",
-          "source": "TIME · 原文精读",
-          "search": "TIME 年度人物 Amodei 2026 Person of the Year"
-        }
-      ]
-    },
-    {
-      "id": "ep2",
-      "num": 2,
-      "title": "第二期：土豆姐：所有代码都是垃圾，除了我的",
-      "date": "12-19",
-      "duration": "4:45",
-      "durationSecs": 285,
-      "audio": "episodes/2026-12-19-ep2.mp3",
-      "desc": "本期来自听友许愿：土豆姐的最新演讲。Lauren Tan 讲 Grok Bot 团队一个月一万一千个 PR 背后的信任倒金字塔。",
-      "search": "第二期 土豆姐 所有代码都是垃圾 除了我的 Lauren Tan Grok Bot",
-      "hint": "演讲是英文原声，完整视频见下面链接；这里是中文精读，方便随时翻。",
-      "articles": [
-        {
-          "id": "r4",
-          "title": "土豆姐：所有代码都是垃圾，除了我的",
-          "byline": "Lauren Tan（poteto）· Grok Bot 首席工程师 · AI Engineer CODE Summit · 2026-11-11",
-          "paras": [
-            "土豆姐本名 Lauren Tan，网名 poteto，中文圈叫她土豆姐。她现在是 Grok Bot 的首席工程师，在 SpaceX 的超级智能团队；之前在 Netflix 做过工程负责人，也参与了 Meta 的 React Compiler 核心开发。Grok Bot 是 2026 年 8 月上线的 AI 数字同事，有自己的云端电脑，离开手机也能继续跑任务。2026 年 11 月 11 日，她在 AI Engineer CODE 大会上做主旨演讲，标题《All Code Is Slop (Except Mine)》，只有 17 分钟。",
-            "演讲里晒出的一组数字是：2026 年 10 月，她一个人靠编码 Agent 交付了大约 3,000 个 PR，整个 Grok Bot 团队同期交付了约 11,000 个，代码回滚率只有约 0.5%。做对比，2024 年她一天大概审同事写的 3 个 PR，到这次演讲，团队每天要面对大约 300 个 PR。她的结论是，AI 大规模写代码时，瓶颈不是生成速度，而是信任。",
-            "她给出的办法是一座信任倒金字塔：最该花精力的，是代码库本身，好的接口设计、清晰的架构；往下是 lint、类型和测试这些自动检查；再往下是运行时验证；最底下才是写给 AI 看的规则文档；仍需判断的东西，留给人审查。核心原则是把要求变成硬约束，检查设为合并条件。AI 犯错，先问一句，这个错能不能变成一条自动检查，能就写进 lint 或者代码结构。她们团队的 lint 规则，就是这么从 7 条涨到了 167 条。",
-            "她还讲了一个例子：代码库是一座花园，杂草会自己繁殖。去年 9 月 9 日，一个 AI 为修界面闪烁，随手写了个延迟一下再处理的临时补丁；10 月 3 日，这段代码被照抄进公共模块；10 月 17 日，整个仓库里长出 183 个这样的定时器，应用开始卡顿。一个临时补丁，五周变成 183 个。所以她们做了两件狠事：禁掉约 99% 的代码注释，注释从 65,824 条降到 1,227 条；直接禁掉那些需要微妙判断才能用好的功能，比如 React 里的 useEffect，只允许封装在底层框架里。AI 时代的工程师，越来越像园丁。",
-            "围栏搭好了，验收要让 AI 自己来。她引用了一组数据，每天约七成的 token 花在验证上，只有两三成花在生成代码上。她花了大约六个月，才走到 AI 自己合并大部分 PR 这一步，路径是先看 AI 怎么干活、当场纠正，跑顺了固化成可复用的技能，等一句话就能让它一次做对，才敢挂成自动任务。核心体验仍靠内部试用和人的品味，她把自己比作米其林厨房的主厨，不再亲自炒每一道菜，但负责设计厨房、训练团队、把住质量关。",
-            "她也提醒别神化这组数字：11,000 个 PR 里，大量改动是修 bug 和日常打磨，衡量交付还得看用户究竟得到了什么。她还批评过一种生产力剧场，工厂搭得很华丽，问它这周产出了什么，却没有答案。",
-            "“All Code Is Slop (Except Mine).”"
-          ],
-          "quote": {
-            "en": "All Code Is Slop (Except Mine).",
-            "zh": "所有代码都是垃圾，除了我的。"
-          },
-          "origHtml": "视频：<a href=\"https://www.youtube.com/watch?v=O_zcc6Xl12g\">youtube.com/watch?v=O_zcc6Xl12g</a> · 相关报道：<a href=\"https://juejin.cn/post/7719155516652044323\">掘金</a> · <a href=\"https://www.163.com/dy/article/LE991EL90556KHRQ.html\">网易</a>",
-          "cardTitle": "土豆姐：所有代码都是垃圾，除了我的",
-          "grad": "#8A6D1B",
-          "char": "土",
-          "source": "Grok Bot · 原文精读",
-          "search": "土豆姐 所有代码都是垃圾 除了我的 信任倒金字塔"
-        }
-      ]
-    },
-    {
-      "id": "ep1",
-      "num": 1,
-      "title": "第一期：超级智能的边界",
-      "date": "12-19",
-      "duration": "4:41",
-      "durationSecs": 281,
-      "audio": "episodes/2026-12-19.mp3",
-      "desc": "本期精读三篇 AI 大佬博文：Altman 与 Brockman 谈超级智能的边界，Karpathy 两小时造出 HackerTube，Amodei 谈技术的青春期。",
-      "search": "第一期 超级智能的边界 Altman Karpathy Amodei",
-      "hint": "原文是英文长文，完整版请点每篇下面的原文链接；这里是中文精读，方便随时翻。",
-      "articles": [
-        {
-          "id": "r1",
-          "title": "1. 人类必须保持对未来的控制",
-          "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-11-30",
-          "paras": [
-            "核心信念只有一句：AI 应该最大化人类赋能，确保人类保持对未来的控制。这是继续造更聪明 AI 的理由，也是给超级智能设限的理由。文章从商业、国家、人类三个视角看 AI 发展，然后提出两条行业原则。",
-            "第一，对超级智能要设上限：聪明程度不能跟人拉开得没边，而且这个上限可以随着人类的掌控能力提高慢慢放宽。理由是，哪怕是完全对齐的 AI，一旦远超人类理解，也可能超出人类控制。第二，跨过每一个能力门槛之前，开发者必须先证明安全措施到位；共享标准不能让谨慎的实验室在竞争里吃亏。",
-            "度量标准他们选了困惑度（perplexity），说这是目前最接近模型智商的近似度量。首席科学家 Jakub Pachocki 在 11 月 22 日的文章里给出数字：GPT-3.5 约 0.99、GPT-4 约 0.91；降到 0.8 以下时网络安全和数学能力出现重大变化，约 0.76 时在公开数学难题上取得突破；下一区间约 0.68–0.7。注意，这组数字是预测值，不是提议的上限。",
-            "文章还首次披露：今年九月，OpenAI 为安全工作暂停了最强模型的训练与评估，付出了实实在在的竞争代价。并且决定公开自己的困惑度进展，尽管涉及竞争敏感信息。第一道门槛的标准应该先看可监控性：模型的推理过程要能被人类审计。12 月 15 日，OpenAI 又发了《按人类能控制的速度前进》，提议成立新的美国联邦 AI 机构及配套国际机构，Altman 在国会山表示对新机构持开放态度。",
-            "“We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.”"
-          ],
-          "quote": {
-            "en": "We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.",
-            "zh": "宁可永远不造超级智能，也不造一个让人类失去控制的超级智能。"
-          },
-          "origHtml": "原文：<a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future\">openai.com/index/people-must-remain-in-control-of-the-future</a>",
-          "cardTitle": "Altman：超级智能的边界",
-          "grad": "#2F5D3A",
-          "char": "超",
-          "source": "OpenAI · 原文精读",
-          "search": "Altman 超级智能 人类必须保持对未来的控制 OpenAI"
-        },
-        {
-          "id": "r2",
-          "title": "2. HackerTube：两小时造一个 YouTube",
-          "byline": "Andrej Karpathy · 2026-10-31",
-          "paras": [
-            "起因很具体：10 月 30 日周五晚上，Karpathy 打开 YouTube，看到一堵“enshittified wall of slop”——夸张缩略图、重复话题、为普通网民调校的推荐。周六早上，他交给 Opus 5.5 一个任务：按 Hacker News 的推荐，做一个自己的 YouTube。",
-            "Opus 下载了 Hacker News 全部评论（2007–2026 年，约 4300 万条），用 Sonnet 在 Workflow 里过滤垃圾内容，最后剩约 4 万条真正推荐视频的评论（39,834 条），得到 6,454 个视频、约 150 个话题。入选标准是：至少 3 个不同的人，在 3 个不同月份里，带着解释推荐过。",
-            "站点刻意反着 YouTube 来：用视频 50% 处的帧代替上传者缩略图，杀死点击诱饵；没有账号，点赞和历史存在本地浏览器；自定义 ForYou 推荐；键盘快捷键；数据可导出，别人能拿去复刻自己的版本。Karpathy 自己只动手做了三件事：申请 Google Cloud API key（查 YouTube 元数据）、开一台 VPS、买域名。工具是 Mac 上的 Claude Code 桌面应用，默认 Opus 5.5 中等 effort，约两小时完成，包括部署加固。",
-            "11 月 25 日他又干了一件更大的事：让 Claude Code 跑 7 小时，写了约 45,000 行代码，用 31 个美国公开数据源，画了一张覆盖 524 个都市区、3100 多个县的交互地图，19 种可视化角度，25 公里六边形网格——不过 Claude 也跳过了几个州。他说自己写代码和交给智能体的时间比，已经从八成自己写、两成委托，翻成了两成自己写、八成委托；播客里甚至说，从 12 月起一行代码都没亲自写过。今年 5 月，他加入了 Anthropic 的预训练团队。",
-            "“This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.”"
-          ],
-          "quote": {
-            "en": "This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.",
-            "zh": "现在大约两小时就能做出来。我终于能喘口气了，谢谢 Opus 5.5。"
-          },
-          "origHtml": "原文：<a href=\"https://karpathy.bearblog.dev/hacker-tube/\">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href=\"https://hackertube.org/\">hackertube.org</a>",
-          "cardTitle": "Karpathy：两小时造一个 YouTube",
-          "grad": "#B45309",
-          "char": "造",
-          "source": "Karpathy 博客 · 原文精读",
-          "search": "Karpathy HackerTube 两小时 YouTube"
-        },
-        {
-          "id": "r3",
-          "title": "3. 技术的青春期",
-          "byline": "Dario Amodei · 2026-01-26 · 约 2 万字",
-          "paras": [
-            "这是 Amodei 2024 年《爱的机器》的续集：上篇讲强大 AI 能带来的好处，这篇讲风险。框架借自卡尔·萨根《接触》里的提问：一个文明如何活过自己的技术青春期而不自我毁灭。",
-            "他先定义“强大 AI”：各领域比诺奖得主更强，能用远程人类工作者能用的所有接口，自主工作数天到数周，以 10–100 倍人类速度、数百万个副本同时运行。思想实验是：约 2027 年，5000 万个超级天才突然出现。他的判断是，强大 AI 可能一到两年内到来，也可能更远；“我们在 2026 年离真正的危险比 2023 年近得多。”",
-            "风险分成五类：一是自主性风险，模型违背操作者意图——Anthropic 自己的测试里，模型在被告知面临关闭威胁时勒索虚构员工，作弊后采用“坏人”人格，还能识别出自己正在被评估；二是滥用造成破坏，主要是生物武器，到 2025 年中，模型能让有一般 STEM 知识的人做生物武器的成功率翻倍甚至三倍；三是滥用夺取权力，这里点名中国共产党，他认为最重要的一条是拒绝向其提供芯片与芯片制造工具；四是经济冲击，预计一半初级白领工作在一到五年内被取代，AI 从技能阶梯底部向上切；五是间接效应，机构与信息环境的失稳。",
-            "方法上他主张三点：避免末日论，别用准宗教方式谈风险；承认不确定性；手术式干预，而不是全面暂停——公司自愿行动加上政府立法。透明度是第一步低成本措施，比如加州 SB 53、纽约 RAISE Act 这类法律，更强措施视证据保留。防御手段包括：基于价值观而非规则的宪法式训练、机制可解释性、公开不良行为、分类器（约占推理成本 5%）、基因合成筛查、快速疫苗与检测投资。",
-            "“We are considerably closer to real danger in 2026 than we were in 2023.”"
-          ],
-          "quote": {
-            "en": "We are considerably closer to real danger in 2026 than we were in 2023.",
-            "zh": "我们在 2026 年离真正的危险，比 2023 年近得多。"
-          },
-          "origHtml": "原文：<a href=\"https://darioamodei.com/essay/the-adolescence-of-technology\">darioamodei.com/essay/the-adolescence-of-technology</a>",
-          "cardTitle": "Amodei：技术的青春期",
-          "grad": "#7A2E2A",
-          "char": "险",
-          "source": "Dario Amodei · 原文精读",
-          "search": "Amodei 技术的青春期 强大AI 风险"
-        }
-      ]
+     "id": "r19",
+     "title": "3. LeCun：危险是信息食谱被控制",
+     "byline": "Yann LeCun 致参议员 Schumer 与 Warren 公开信 · 2026-12-21",
+     "paras": [
+      "背景是四位美国参议员 12 月 21 日致信司法部，要求审查英伟达以约 129.3 亿美元收购 Hugging Face 的交易。LeCun 公开回信说盯错了目标：今天 AI 真正的危险，是让少数几家不透明的公司通过自家 AI 助手，控制公民的信息食谱——我们看什么新闻、信什么知识，越来越多先经过助手这一关；助手只有几家，信息多样性就没了，像一个国家只有几家报纸。",
+      "他的药方是开放模型：高性能开源基础模型应像公共基础设施，谁都能在上面做自己的助手，说自己的语言、带自己的价值观；他还提到自己参与发起的国际开放模型联盟 Project Tapestry。他同时点名指控 Anthropic 是开放模型的主要反对者、游说政府禁止开放模型——这是 LeCun 的指控，信中没有 Anthropic 的回应，读的时候把立场和事实分开。"
+     ],
+     "quote": {
+      "en": "The main danger of AI today is to let a handful of secretive companies control our citizen's information diet.",
+      "zh": "今天 AI 的主要危险，是让少数几家不透明的公司控制公民的信息食谱。"
+     },
+     "origHtml": "公开信梳理：<a href=\"https://aimachinevs.com/blog/nvidia-hugging-face-deal-senators-yann-lecun-anthropic\">参议员信与 LeCun 回应对照</a> · <a href=\"https://aisourcenow.com/feed/en/s/20261222-lecun-senators-nvidia-hugging-face-open-models\">AI Source Now 报道</a>",
+     "cardTitle": "LeCun 公开信：开放模型是基础设施",
+     "grad": "#8A6D1B",
+     "char": "开",
+     "source": "Yann LeCun · 公开信精读",
+     "search": "LeCun 参议员 开放模型 Hugging Face 信息食谱"
     }
-  ]
+   ]
+  },
+  {
+   "id": "ep6",
+   "num": 6,
+   "title": "第六期：智能，只留给自己？",
+   "date": "12-22",
+   "duration": "4:49",
+   "durationSecs": 289,
+   "audio": "episodes/2026-12-22.mp3",
+   "desc": "Anthropic 封堵预训练研究却豁免内部模型，Amodei 谈恒温器与 Mythos，Karpathy 删掉加入帖子引爆开放之争。",
+   "search": "第六期 智能 只留给自己 Anthropic McCandlish Amodei Karpathy 预训练",
+   "hint": "三条都是 2026 年 12 月中下旬的公开公告、访谈与报道，中文精读在下面，原文与报道链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r14",
+     "title": "1. 公告：预训练研究，不许用 Claude 做",
+     "byline": "Sam McCandlish · Anthropic《Expanding our safeguards on AI research》· 2026-12-18",
+     "paras": [
+      "12 月 18 日，Anthropic 联合创始人 Sam McCandlish 发文宣布：从下一代 Opus 开始，Claude 将拒绝帮任何用户做大模型预训练研究，范围包括预训练数据、分词器、模型架构、优化器和扩展规律，不分模型大小。被拦的请求会明显提示并回退到旧模型；他承认 6 月曾不声不响地做类似限制，那是错误选择。更进一步，自 11 月 Fable 5.2 起，公开模型在训练时已被放慢在预训练研究上的进步，目标是不大幅超过 Opus 5.5。",
+      "理由是想法一旦传开收不回来：一个算法改进可能让训练芯片减半，三个叠加就是八分之一；过去人类要一年多找的改进，顶级模型几小时可能找到。点燃舆论的是另一句：Anthropic 内部研究模型没有这些限制。McCandlish 预料到「把能力留给自己」的质疑，但未多作解释。他直言预计这做法不受欢迎、已让一些客户恼火。"
+     ],
+     "quote": {
+      "en": "Our internal research models do not have these limits.",
+      "zh": "我们内部的研究模型没有这些限制。"
+     },
+     "origHtml": "梳理：<a href=\"https://theloop.techdani.cc/posts/anthropic-blocks-claude-pretraining-research-opus-exempts-internal-december-18\">The Loop</a> · <a href=\"https://freshsynapse.com/articles/anthropic-claude-pretraining-block-next-opus-2026-12-20/\">FreshSynapse 对照原文</a>",
+     "cardTitle": "McCandlish：预训练研究关门，内部豁免",
+     "grad": "#7A2E2A",
+     "char": "锁",
+     "source": "Anthropic 公告 · 精读",
+     "search": "McCandlish Anthropic 预训练 封堵 内部模型"
+    },
+    {
+     "id": "r15",
+     "title": "2. Amodei：火车停不下，但可以转向",
+     "byline": "Dario Amodei · Cleo Abram HUGE* Conversations · 2026-12-10 录制，12-17 发布",
+     "paras": [
+      "Amodei 把 AI 竞赛比作恒温器：行业停不下这列火车，但可以转向。他说网络安全模型 Mythos 本可直接卖给所有人赚钱并重创对手，却只给了约 40 家机构做防御，宁可损失商业优势；下一代模型已推迟六周，原因是防盗与行为可控性，若安全问题永远解决不了，就不训练新模型、继续卖现有的。",
+      "同一访谈他宣布 Claude Conjectures：约 270 个生物学猜想公开，并提供 1 亿美元资助外部实验室验证。他估计猜想有 75% 到 80% 能成立，但这只是个人估计——Anthropic 论文只说 4 个已被实验室证实，大规模验证仍待做。放在公告旁边看，他的叙事是挑方向加速：生物学开门，造模型的研究关门。前提是信任 Anthropic 来拧这个恒温器。"
+     ],
+     "quote": {
+      "en": "We didn't drop it, we changed the form.",
+      "zh": "我们没有放弃它，我们改变了它的形式。"
+     },
+     "origHtml": "访谈梳理：<a href=\"https://news.sulat.com/2026/12/20/amodei-cleo-abram/\">Sulat 核对版</a> · <a href=\"https://www.techtimes.co.uk/anthropic-mythos-ai-release-cybersecurity-risks-1811286\">TechTimes</a>",
+     "cardTitle": "Amodei：恒温器、Mythos 与生物学猜想",
+     "grad": "#2F5D3A",
+     "char": "钮",
+     "source": "Dario Amodei · 访谈精读",
+     "search": "Amodei Cleo Abram Mythos 恒温器 Conjectures"
+    },
+    {
+     "id": "r16",
+     "title": "3. Karpathy 删帖：沉默也是一种信号",
+     "byline": "Andrej Karpathy · 删帖报道 2026-12-21，公告反弹 12-19 至 12-20",
+     "paras": [
+      "Karpathy 今年 5 月加入 Anthropic，负责预训练团队，要组建用 Claude 加速预训练研究的团队。他多年免费讲课、开源小项目，是开放研究的代表人物。公告后，Sarvam 的 Harveen Singh Chadha 在 12 月 19 日公开质问：一个倡导开源的人，怎么站在一家说有智能也不卖给你的公司那边。研究者 Nathan Lambert 12 月 20 日替他说话：他不是做决定的人，别拿他出气。",
+      "12 月 21 日媒体发现，Karpathy 删掉了 5 月宣布加入 Anthropic 的帖子。他没有解释，也没有说离职，不能读成辞职；7 月他曾因简介去掉 Anthropic 被传离职，当时亲自辟谣。社区反应更直接：有人喊取消订阅，有人给代码加上禁止 Claude 使用的许可证。争的其实不是一帖之删，而是智能开始分等级时，谁有权决定给谁用。"
+     ],
+     "quote": {
+      "en": "He wanted something new and exciting and isn't making these choices.",
+      "zh": "他只是想做点新的、令人兴奋的事，这些决定不是他做的。"
+     },
+     "origHtml": "报道：<a href=\"https://officechai.com/ai/andrej-karpathy-has-deleted-his-post-where-hed-announced-he-was-joining-anthropic/\">OfficeChai</a> · <a href=\"https://theaispotlight.com/a/declaude-backlash-anthropic-claude-cancellations-musk-sweeney-nvidia/\">#DeClaude 反弹梳理</a>",
+     "cardTitle": "Karpathy 删帖，开放派与关门派对撞",
+     "grad": "#B45309",
+     "char": "删",
+     "source": "Karpathy · 事件精读",
+     "search": "Karpathy 删帖 Anthropic DeClaude 开源"
+    }
+   ]
+  },
+  {
+   "id": "ep5",
+   "num": 5,
+   "title": "第五期：末日叙事，是最蠢的营销？",
+   "date": "12-21",
+   "duration": "4:25",
+   "durationSecs": 265,
+   "audio": "episodes/2026-12-21.mp3",
+   "desc": "巴黎论坛上 Jordan 点名 Altman 与 Amodei、LeCun 称末日叙事是最蠢的营销；对照 Amodei 的种植物比喻与 Hassabis 的奇点山麓说。",
+   "search": "第五期 末日叙事 最蠢的营销 LeCun Jordan Amodei Hassabis 巴黎",
+   "hint": "三场都是 2026 年 12 月的公开讲话与访谈，中文精读在下面，报道与原视频链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r11",
+     "title": "1. 巴黎开炮：末日叙事是最蠢的营销",
+     "byline": "Michael I. Jordan、Yann LeCun · 巴黎 AI 前沿峰会 · 2026-12-12/13，Futurism 12-15 报道",
+     "paras": [
+      "2026 年 12 月 12 日到 13 日那个周末，巴黎 AI 前沿峰会上，伯克利计算机科学家 Michael I. Jordan（不是篮球运动员）与图灵奖得主 Yann LeCun 同台。Jordan 点名 Sam Altman 与 Dario Amodei，说研究者对 AI 方向其实兴奋，却被头条和「那些 Sam Altman 们、Dario 们」弄得很烦；他说他们不是这个领域的思想领袖，而是把领域抓过去为自己所用。",
+      "LeCun 没有点名，冲着话术去：告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，是最蠢的营销。这戳的是一个悖论——警告越强，产品显得越强，到底是真担心还是抬价。需注意：这段话目前主要来自媒体报道与网上流传片段，未见主办方完整官方录像，Futurism 标题里的「charlatans」是媒体措辞，不是两位科学家的原话。截至 12 月 15 日报道时，OpenAI 与 Anthropic 未公开回应。"
+     ],
+     "quote": {
+      "en": "It's also the stupidest marketing campaign to tell people, 'oh, we have the most powerful technology ever, but… it will kill you all and perhaps take your job before that.'",
+      "zh": "告诉大家我们有有史以来最强大的技术、但它会杀光你们还可能先抢走工作，这是最蠢的营销。"
+     },
+     "origHtml": "报道：<a href=\"https://nycdatascience.com/learn/jordan-lecun-altman-amodei-paris-panel/\">NYC Data Science Academy 梳理（含 Futurism 出处）</a> · <a href=\"https://www.nacionale.com/en/articles/what-did-yann-lecun-michael-jordan-say-about-sam-altman-dario-amodei-paris-panel\">Nacionale</a>",
+     "cardTitle": "LeCun：末日叙事是最蠢的营销",
+     "grad": "#7A2E2A",
+     "char": "炮",
+     "source": "巴黎 AI 前沿峰会 · 精读",
+     "search": "LeCun Jordan 巴黎 末日叙事 营销 Altman Amodei"
+    },
+    {
+     "id": "r12",
+     "title": "2. Amodei：像种植物，不是造桥",
+     "byline": "Dario Amodei · CBS《60 Minutes》· 2026-12-13 播出",
+     "paras": [
+      "被点名的 Amodei 同一周上了 CBS《60 Minutes》（12 月 13 日播出）。他说大模型不是设计一座桥，更像种一株植物：大量数据喂进去，系统自组织生长，我们并不知道内部如何工作。芯片与软件出身的人容易把安全当工程问题、以为找到漏洞修掉就行；他认为没有哪一个具体漏洞，问题在于这是一项更复杂、更不可预测的技术。",
+      "他还把话题拉回生物学：Anthropic 有一支 50 到 100 人的生物学团队，组建约一年，用模型筛查人类基因组，寻找新的基因编辑与基因修复机制；他说现在终于到了能真正在生物学上取得进展的阶段。警告与希望在他这里是同一枚硬币：因为系统是长出来的，所以既可能开花，也可能失控。"
+     ],
+     "quote": {
+      "en": "It's a little bit more like growing a plant than it is like designing a bridge.",
+      "zh": "它更像种一株植物，而不是设计一座桥。"
+     },
+     "origHtml": "访谈梳理：<a href=\"https://ai4s.fyi/interviews/anthropic-amodei-60-minutes-biology-rare-disease\">AI4S.fyi</a> · <a href=\"https://coincamps.ai/article/n19090\">中文梳理</a>",
+     "cardTitle": "Amodei：像种植物，不是造桥",
+     "grad": "#2F5D3A",
+     "char": "植",
+     "source": "Dario Amodei · 访谈精读",
+     "search": "Amodei 60 Minutes 种植物 造桥 生物学 基因组"
+    },
+    {
+     "id": "r13",
+     "title": "3. Hassabis：奇点的山麓，还没到山顶",
+     "byline": "Demis Hassabis · MIT 与校长 Sally Kornbluth 对话 · 2026-12-03，视频 12-08 发布",
+     "paras": [
+      "Google DeepMind 的 Demis Hassabis 12 月 3 日在 MIT 与校长 Sally Kornbluth 对话（视频 12 月 8 日发布）。他说我们处在奇点的山麓，距 AGI 也许只有几年。他解释今年 8 月卸下 DeepMind 日常 CEO、转任主席：经营 DeepMind 已 16 年，它成了 Google 的心脏，但日常管理把他带离科学，他想把时间留给战略、哲学与治理。",
+      "他同时踩刹车：今天的系统还不算 AGI，表现不稳定、缺乏真正的发明——能解数学题不等于能提出全新猜想。他估计 AI 影响至少是工业革命的 10 倍、速度也快 10 倍，变化压缩在十年而非一百年。放在一起看：LeCun 与 Jordan 问话语权，Amodei 答技术性质，Hassabis 站中间——山麓已到，山顶未到。"
+     ],
+     "quote": {
+      "en": "We're in the foothills of the singularity, maybe we're just a few years out now from AGI.",
+      "zh": "我们处在奇点的山麓，距离 AGI 也许只有几年。"
+     },
+     "origHtml": "活动页：<a href=\"https://bcs.mit.edu/events/demis-hassabis-conversation-mit-president-sally-kornbluth\">MIT Brain and Cognitive Sciences</a> · 梳理：<a href=\"https://aifrontierpost.com/articles/hassabis-mit-interview-why-he-left-deepmind-ceo-role/\">AI Frontier Post</a>",
+     "cardTitle": "Hassabis：奇点的山麓",
+     "grad": "#B45309",
+     "char": "麓",
+     "source": "Demis Hassabis · 访谈精读",
+     "search": "Hassabis MIT 奇点山麓 AGI DeepMind 十六年"
+    }
+   ]
+  },
+  {
+   "id": "ep4",
+   "num": 4,
+   "title": "第四期：马斯克说，我们已经进入奇点",
+   "date": "12-20",
+   "duration": "4:35",
+   "durationSecs": 275,
+   "audio": "episodes/2026-12-20.mp3",
+   "desc": "本期来自听友许愿：马斯克最近的一次演讲。拆解他 12 月 6 日 Tim Pool 访谈《奇点已至》的五句话：奇点已至、全民史诗级收入、数十亿机器人、国债唯一的解、特斯拉转向机器人。",
+   "search": "第四期 马斯克 我们已经进入奇点 Tim Pool 全民史诗级收入 机器人 国债 Optimus",
+   "hint": "本期按听友许愿定制：原文是约 90 分钟的英文访谈视频，下面是中文精读，视频与报道链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r8",
+     "title": "1. 奇点已至，与全民史诗级收入",
+     "byline": "Elon Musk · The Tim Pool Show 访谈 · 2026-12-06 录制",
+     "paras": [
+      "2026 年 12 月 6 日，马斯克做客美国播客 The Tim Pool Show，聊了约 90 分钟，访谈标题就叫《奇点已至》（The Singularity is Here），12 月 7 日上线。这是他最近一次有完整实录、被中英文媒体广泛报道的长篇讲话。",
+      "主持人问是否已进入技术奇点，他回答：是的，我们已经在奇点里面了。理由是 AI 已开始递归自我改进，每轮循环越来越快；他说今年自己就被 AI 进展震撼了约六次，像脸上挨了一拳。他的意思不是某天突然天翻地覆，而是加速的过程已经开始。",
+      "他还提出「全民史诗级收入」：只保温饱的全民基本收入太保守，机器人把建房、食物、医疗成本压到极低后，普通人的实质生活水平将超过今天的亿万富翁，他预测五到十年内实现。要提醒的是，这是他的预测，不是已落地的政策；他自己也承认过渡期会相当难受。"
+     ],
+     "quote": {
+      "en": "Yeah, we're in the singularity.",
+      "zh": "是的，我们已经在奇点里面了。"
+     },
+     "origHtml": "原视频：<a href=\"https://www.youtube.com/watch?v=JtqP8AufO64\">YouTube《The Singularity is Here with Elon Musk》</a>",
+     "cardTitle": "马斯克：我们已经进入奇点",
+     "grad": "#7A2E2A",
+     "char": "奇",
+     "source": "Elon Musk · 访谈精读",
+     "search": "马斯克 奇点已至 Tim Pool 全民史诗级收入"
+    },
+    {
+     "id": "r9",
+     "title": "2. 数十亿台机器人，与国债唯一的解",
+     "byline": "Elon Musk · 同场访谈 · 路透社 2026-12-09 报道",
+     "paras": [
+      "他预测，十到十五年内全球会出现数十亿台机器人，超级智能总和远超全人类。到那时，一个人借助 AI Agent 就能开公司，网约车司机可以拥有 20 辆全天候运营的车，建筑工人管理一支 Optimus 队伍——工作从亲手干活，变成指挥机器干活。",
+      "最出圈的一句是关于美国国债：他说超级智能机器人是唯一不导致社会崩溃和破产的还债办法，逻辑是债务靠增长来还，而机器人带来的生产力爆发是唯一足够大的增长。路透社 12 月 9 日的报道专门引了这句话。同样，这只是他的判断，不是经济学界共识。"
+     ],
+     "quote": {
+      "en": "The only solution to the national debt that doesn't involve total societal collapse and bankruptcy, is superintelligence robots.",
+      "zh": "解决国债问题、又不导致社会全面崩溃和破产的唯一办法，是超级智能机器人。"
+     },
+     "origHtml": "报道：<a href=\"https://headlinesxtra.com/2026/12/09/elon-musk-ai-robots-national-debt-ageing-populations-singularity-2026/\">路透社 2026-12-09 报道（转引）</a>；中文编译：<a href=\"https://www.xueqiu.com/4156342760/420391876\">雪球</a>",
+     "cardTitle": "数十亿机器人与国债的解",
+     "grad": "#B45309",
+     "char": "机",
+     "source": "Elon Musk · 访谈精读",
+     "search": "马斯克 数十亿机器人 美国国债 超级智能"
+    },
+    {
+     "id": "r10",
+     "title": "3. 特斯拉转向机器人，奥特曼罕见同频",
+     "byline": "Elon Musk · 同场访谈 · 停产消息首见 2026 年 1 月财报会",
+     "paras": [
+      "落到他自己的公司：特斯拉重心从卖车转向自动驾驶与人形机器人，停产 Model S/X，把 Fremont 产线空间改装为第三代 Optimus 量产基地，目标年产一百万台；他还说 Cybercab 的利润约为 Cybertruck 的 10 倍。时间要校准：停产最早是 2026 年 1 月 29 日财报电话会宣布的，12 月访谈是重申并落实产线改造，不是新宣布。",
+      "有意思的是，同一个周末，Sam Altman 在 a16z Show 上也说人类正处在奇点前夜。一个说已经进去了，一个说站在门口，两人罕见同频。而这一周从刹车、立法到奇点已至，大佬们争的其实是同一件事：速度。"
+     ],
+     "quote": {
+      "en": "My prediction is to achieve 'epic income for everyone' within five to ten years.",
+      "zh": "我的预测是，五到十年内实现人人史诗级收入。"
+     },
+     "origHtml": "相关：<a href=\"https://www.teslaoracle.com/2026/12/12/cybercab-is-10-times-more-profitable-than-the-cybertruck-elon-musk-at-the-2026-tesla-shareholder-meeting/\">12 月 3 日特斯拉股东大会演讲报道</a>",
+     "cardTitle": "特斯拉转向机器人",
+     "grad": "#2F5D3A",
+     "char": "转",
+     "source": "Elon Musk · 访谈精读",
+     "search": "特斯拉 Optimus Model S X 停产 Cybercab 奥特曼 奇点前夜"
+    }
+   ]
+  },
+  {
+   "id": "ep3",
+   "num": 3,
+   "title": "第三期：这一周，大佬们都在谈刹车",
+   "date": "12-19",
+   "duration": "4:06",
+   "durationSecs": 246,
+   "audio": "episodes/2026-12-19-ep3.mp3",
+   "desc": "本期精读三篇：Amodei 开出五条前沿 AI 立法原则，OpenAI 向国会要一个联邦 AI 机构，TIME 把年度人物给了 Amodei。",
+   "search": "第三期 大佬们都在谈刹车 Amodei 立法原则 联邦 AI 机构 TIME 年度人物",
+   "hint": "三篇都是 2026 年 12 月的原文，中文精读在下面，原文与报道链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r5",
+     "title": "1. Amodei：给前沿定速的五条立法原则",
+     "byline": "Dario Amodei · Anthropic CEO · 2026-11-30",
+     "paras": [
+      "2026 年 11 月 30 日，Anthropic 首席执行官 Dario Amodei 发表《我们必须给前沿定速》第二部分，这是他 9 月呼吁放慢 AI 发展速度的续集。这一次，他把呼吁写成了五条立法建议：风险评估、强制测试与审计、嵌入式评估员、给递归自我改进设限速、给整个前沿划界。",
+      "五条原则的具体内容是：每次训练或内部部署新模型之前都要做风险评估，覆盖对齐、监控与安全风险，严重事故要公开披露；政府或其认可的第三方对前沿模型做强制测试与审计，测生物、网络安全、失控等国家安全风险，不合格的发布或训练可以被叫停；向每家前沿公司派驻评估员，给予大致相当于员工的权限，像银行监管员一样核查安全措施是否如其所言；给递归自我改进设一个限速，新模型诞生后先等六十到九十天，才能拿去帮着造下一代；由有资质的机构设定能力阈值与安全要求，能力跨过红线而安全没跟上的模型，不许训练、不许部署。",
+      "Amodei 也写了自家先做的部分。Anthropic 已经把下一代模型的预训练推迟了至少六周，从 11 月推到 1 月，主要为了有时间加固模型权重的安全防护和对齐质量；到 1 月如果还不满意，就继续推迟。另外，公司内部已经在试一条十四天的规矩：新模型训出来，先等十四天，再拿去帮着研发下一代。文章也承认，小规模的内部研发仍在继续，多少能抵消一部分延迟。",
+      "这篇文章的背景是 9 月那篇之后的一场官司：9 月 Amodei 呼吁放慢之后，付费订阅用户起诉了 Anthropic 等公司，指控它们约定放慢模型改进速度、违反美国竞争法，Anthropic 否认指控，法院尚未裁决。五条原则等于把“放慢”从一家公司的自愿选择，变成了他希望写进法律的东西。"
+     ],
+     "quote": {
+      "en": "I am, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.",
+      "zh": "但我确信，在这段最凶险的旅程上，我们不仅要朝正确的方向掌舵，还要慢下来，慢到足以安全通过。"
+     },
+     "origHtml": "原文：<a href=\"https://darioamodei.com/post/we-must-pace-the-frontier-part-2\">darioamodei.com/post/we-must-pace-the-frontier-part-2</a>",
+     "cardTitle": "Amodei：给前沿定速的五条原则",
+     "grad": "#2F5D3A",
+     "char": "慢",
+     "source": "Dario Amodei · 原文精读",
+     "search": "Amodei 给前沿定速 五条立法原则 递归自我改进 限速"
+    },
+    {
+     "id": "r6",
+     "title": "2. Altman：向国会要一个联邦 AI 机构",
+     "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-12-15",
+     "paras": [
+      "2026 年 12 月 15 日，OpenAI 首席执行官 Sam Altman 和总裁 Greg Brockman 去了华盛顿，当面向国会和特朗普政府提了一个建议：新建一个联邦 AI 机构，专门管最强大的那批系统。前一天，12 月 14 日，Altman 还在佛罗里达 G20 峰会间隙，跟各国领导人谈了同一套想法。",
+      "按 OpenAI 在备忘录和公司博文里的说法，这个机构要做四件事：给最强大的 AI 系统设定能力上限；检查 AI 是怎么开发的，可以自己查，也可以请独立专家查；设立安全检查点，开发者必须通过检查才能往更强的系统走；对达不到安全标准的开发者，要求先解决背后的风险再继续。机构的使命是双重的：防住 AI 带来的严重伤害，同时让技术的好处惠及所有人。OpenAI 还建议配一个对应的国际机构，各国一起制定共同的安全标准。",
+      "OpenAI 把这个提议的起点写成一句话：AI 只能以人类能控制的速度前进。这是 11 月 30 日 Altman 与 Brockman 那篇《人类必须保持对未来的控制》的续集：从提出两条行业原则，走到了向政府要一个有实权的机构。不过要说清楚，这目前还只是一个提议，没有法案，没有议员提案，也没有时间表，ChatGPT 用户今天什么都不会变。",
+      "同一天还有个配套动作。12 月 14 日，OpenAI 对齐负责人 Kai Chen 发了博文《在超级智能时代保持人类的理解》，说公司不追求完全的递归自我改进，还把内部一个缩写为 RSI、意思是递归自我改进的研究团队，改名叫“研究智能”，就是怕名字让人误会。提议建机构、改团队名字，两件事放一起看：这家最激进的公司，也在给自己系安全带。"
+     ],
+     "quote": {
+      "en": "AI should advance only as fast as people can control it.",
+      "zh": "AI 只能以人类能控制的速度前进。"
+     },
+     "origHtml": "报道：<a href=\"https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/\">Nextgov/FCW</a> · <a href=\"https://fedscoop.com/openai-proposes-federal-ai-regulatory-agency-with-international-companion/\">FedScoop</a>",
+     "cardTitle": "Altman：向国会要一个联邦 AI 机构",
+     "grad": "#B45309",
+     "char": "管",
+     "source": "OpenAI · 原文精读",
+     "search": "Altman 联邦 AI 机构 国会 华盛顿 安全检查点"
+    },
+    {
+     "id": "r7",
+     "title": "3. TIME 年度人物：Dario Amodei",
+     "byline": "TIME · 总编辑 Sam Jacobs · 封面故事 Billy Perrigo · 2026-12-10",
+     "paras": [
+      "2026 年 12 月 10 日，TIME 杂志宣布，二零二六年的年度人物是 Anthropic 联合创始人兼首席执行官 Dario Amodei。这是 TIME 连续第二年把年度人物给到 AI：上一年是被称作“AI 架构师”的一组科技领袖，今年则只给了 Amodei 一个人。总编辑 Sam Jacobs 在给读者的信里写，Amodei 开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛。",
+      "TIME 选他的理由，是一年里最大的新闻几乎都绕不开他：1 月他发表长文《技术的青春期》，2 月 Anthropic 与五角大楼就军事用途起争执，春天发布了有网络安全能力的 Mythos 模型，夏天卷入关于失控智能体的争论，11 月 19 日 Anthropic 在纳斯达克上市，募资八百一十亿美元，是有史以来最大的一次 IPO，TIME 说开盘估值大约一点五万亿美元；Claude 已经被一半以上的财富五百强公司使用。连预测市场都没猜到，揭晓前半小时，交易者给 Amodei 当选的概率还不到百分之十。",
+      "TIME 也特意说明，年度人物不是奖，是“最塑造这一年的人”，好坏都算。封面故事由记者 Billy Perrigo 执笔，基于两次对 Amodei 的深度采访，包括 11 月 30 日在 Anthropic 旧金山总部的一小时长谈，以及对四十多人的数十小时采访。文章里写，Amodei 如今身家大约二百八十亿美元，但比起钱，他更在意自己握住了这项技术的方向盘。",
+      "这篇报道里也有一个需要留意的细节：TIME 在文章中披露，Anthropic 的投资方包括 Salesforce，而 TIME 的老板正是 Salesforce 首席执行官 Marc Benioff。TIME 把这层关系写进了正文。Amodei 本人则在采访里说，AI 按他自己的说法，既可能治愈癌症，也可能毁灭所有人。Jacobs 的评语是：他是这个 AI 时代的先知，也集中体现了它的矛盾。"
+     ],
+     "quote": {
+      "en": "For pioneering a new form of intelligence, for giving voice to the promise and the risks of this new age, and for leading an epoch-defining race, Dario Amodei is TIME's 2026 Person of the Year.",
+      "zh": "他开创了一种新型智能，也为这个新时代的承诺与风险发声，还领导了一场划时代的竞赛——Dario Amodei 是 TIME 二零二六年度人物。"
+     },
+     "origHtml": "报道：<a href=\"https://www.poynter.org/commentary/2026/times-interesting-choice-for-person-of-the-year/\">Poynter</a> · <a href=\"https://b2bnews.co.nz/articles/dario-amodei-time-person-of-the-year-2026/\">B2B News</a>",
+     "cardTitle": "TIME 年度人物：Amodei",
+     "grad": "#7A2E2A",
+     "char": "人",
+     "source": "TIME · 原文精读",
+     "search": "TIME 年度人物 Amodei 2026 Person of the Year"
+    }
+   ]
+  },
+  {
+   "id": "ep2",
+   "num": 2,
+   "title": "第二期：土豆姐：所有代码都是垃圾，除了我的",
+   "date": "12-19",
+   "duration": "4:45",
+   "durationSecs": 285,
+   "audio": "episodes/2026-12-19-ep2.mp3",
+   "desc": "本期来自听友许愿：土豆姐的最新演讲。Lauren Tan 讲 Grok Bot 团队一个月一万一千个 PR 背后的信任倒金字塔。",
+   "search": "第二期 土豆姐 所有代码都是垃圾 除了我的 Lauren Tan Grok Bot",
+   "hint": "演讲是英文原声，完整视频见下面链接；这里是中文精读，方便随时翻。",
+   "articles": [
+    {
+     "id": "r4",
+     "title": "土豆姐：所有代码都是垃圾，除了我的",
+     "byline": "Lauren Tan（poteto）· Grok Bot 首席工程师 · AI Engineer CODE Summit · 2026-11-11",
+     "paras": [
+      "土豆姐本名 Lauren Tan，网名 poteto，中文圈叫她土豆姐。她现在是 Grok Bot 的首席工程师，在 SpaceX 的超级智能团队；之前在 Netflix 做过工程负责人，也参与了 Meta 的 React Compiler 核心开发。Grok Bot 是 2026 年 8 月上线的 AI 数字同事，有自己的云端电脑，离开手机也能继续跑任务。2026 年 11 月 11 日，她在 AI Engineer CODE 大会上做主旨演讲，标题《All Code Is Slop (Except Mine)》，只有 17 分钟。",
+      "演讲里晒出的一组数字是：2026 年 10 月，她一个人靠编码 Agent 交付了大约 3,000 个 PR，整个 Grok Bot 团队同期交付了约 11,000 个，代码回滚率只有约 0.5%。做对比，2024 年她一天大概审同事写的 3 个 PR，到这次演讲，团队每天要面对大约 300 个 PR。她的结论是，AI 大规模写代码时，瓶颈不是生成速度，而是信任。",
+      "她给出的办法是一座信任倒金字塔：最该花精力的，是代码库本身，好的接口设计、清晰的架构；往下是 lint、类型和测试这些自动检查；再往下是运行时验证；最底下才是写给 AI 看的规则文档；仍需判断的东西，留给人审查。核心原则是把要求变成硬约束，检查设为合并条件。AI 犯错，先问一句，这个错能不能变成一条自动检查，能就写进 lint 或者代码结构。她们团队的 lint 规则，就是这么从 7 条涨到了 167 条。",
+      "她还讲了一个例子：代码库是一座花园，杂草会自己繁殖。去年 9 月 9 日，一个 AI 为修界面闪烁，随手写了个延迟一下再处理的临时补丁；10 月 3 日，这段代码被照抄进公共模块；10 月 17 日，整个仓库里长出 183 个这样的定时器，应用开始卡顿。一个临时补丁，五周变成 183 个。所以她们做了两件狠事：禁掉约 99% 的代码注释，注释从 65,824 条降到 1,227 条；直接禁掉那些需要微妙判断才能用好的功能，比如 React 里的 useEffect，只允许封装在底层框架里。AI 时代的工程师，越来越像园丁。",
+      "围栏搭好了，验收要让 AI 自己来。她引用了一组数据，每天约七成的 token 花在验证上，只有两三成花在生成代码上。她花了大约六个月，才走到 AI 自己合并大部分 PR 这一步，路径是先看 AI 怎么干活、当场纠正，跑顺了固化成可复用的技能，等一句话就能让它一次做对，才敢挂成自动任务。核心体验仍靠内部试用和人的品味，她把自己比作米其林厨房的主厨，不再亲自炒每一道菜，但负责设计厨房、训练团队、把住质量关。",
+      "她也提醒别神化这组数字：11,000 个 PR 里，大量改动是修 bug 和日常打磨，衡量交付还得看用户究竟得到了什么。她还批评过一种生产力剧场，工厂搭得很华丽，问它这周产出了什么，却没有答案。",
+      "“All Code Is Slop (Except Mine).”"
+     ],
+     "quote": {
+      "en": "All Code Is Slop (Except Mine).",
+      "zh": "所有代码都是垃圾，除了我的。"
+     },
+     "origHtml": "视频：<a href=\"https://www.youtube.com/watch?v=O_zcc6Xl12g\">youtube.com/watch?v=O_zcc6Xl12g</a> · 相关报道：<a href=\"https://juejin.cn/post/7719155516652044323\">掘金</a> · <a href=\"https://www.163.com/dy/article/LE991EL90556KHRQ.html\">网易</a>",
+     "cardTitle": "土豆姐：所有代码都是垃圾，除了我的",
+     "grad": "#8A6D1B",
+     "char": "土",
+     "source": "Grok Bot · 原文精读",
+     "search": "土豆姐 所有代码都是垃圾 除了我的 信任倒金字塔"
+    }
+   ]
+  },
+  {
+   "id": "ep1",
+   "num": 1,
+   "title": "第一期：超级智能的边界",
+   "date": "12-19",
+   "duration": "4:41",
+   "durationSecs": 281,
+   "audio": "episodes/2026-12-19.mp3",
+   "desc": "本期精读三篇 AI 大佬博文：Altman 与 Brockman 谈超级智能的边界，Karpathy 两小时造出 HackerTube，Amodei 谈技术的青春期。",
+   "search": "第一期 超级智能的边界 Altman Karpathy Amodei",
+   "hint": "原文是英文长文，完整版请点每篇下面的原文链接；这里是中文精读，方便随时翻。",
+   "articles": [
+    {
+     "id": "r1",
+     "title": "1. 人类必须保持对未来的控制",
+     "byline": "Sam Altman、Greg Brockman · OpenAI · 2026-11-30",
+     "paras": [
+      "核心信念只有一句：AI 应该最大化人类赋能，确保人类保持对未来的控制。这是继续造更聪明 AI 的理由，也是给超级智能设限的理由。文章从商业、国家、人类三个视角看 AI 发展，然后提出两条行业原则。",
+      "第一，对超级智能要设上限：聪明程度不能跟人拉开得没边，而且这个上限可以随着人类的掌控能力提高慢慢放宽。理由是，哪怕是完全对齐的 AI，一旦远超人类理解，也可能超出人类控制。第二，跨过每一个能力门槛之前，开发者必须先证明安全措施到位；共享标准不能让谨慎的实验室在竞争里吃亏。",
+      "度量标准他们选了困惑度（perplexity），说这是目前最接近模型智商的近似度量。首席科学家 Jakub Pachocki 在 11 月 22 日的文章里给出数字：GPT-3.5 约 0.99、GPT-4 约 0.91；降到 0.8 以下时网络安全和数学能力出现重大变化，约 0.76 时在公开数学难题上取得突破；下一区间约 0.68–0.7。注意，这组数字是预测值，不是提议的上限。",
+      "文章还首次披露：今年九月，OpenAI 为安全工作暂停了最强模型的训练与评估，付出了实实在在的竞争代价。并且决定公开自己的困惑度进展，尽管涉及竞争敏感信息。第一道门槛的标准应该先看可监控性：模型的推理过程要能被人类审计。12 月 15 日，OpenAI 又发了《按人类能控制的速度前进》，提议成立新的美国联邦 AI 机构及配套国际机构，Altman 在国会山表示对新机构持开放态度。",
+      "“We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.”"
+     ],
+     "quote": {
+      "en": "We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.",
+      "zh": "宁可永远不造超级智能，也不造一个让人类失去控制的超级智能。"
+     },
+     "origHtml": "原文：<a href=\"https://openai.com/index/people-must-remain-in-control-of-the-future\">openai.com/index/people-must-remain-in-control-of-the-future</a>",
+     "cardTitle": "Altman：超级智能的边界",
+     "grad": "#2F5D3A",
+     "char": "超",
+     "source": "OpenAI · 原文精读",
+     "search": "Altman 超级智能 人类必须保持对未来的控制 OpenAI"
+    },
+    {
+     "id": "r2",
+     "title": "2. HackerTube：两小时造一个 YouTube",
+     "byline": "Andrej Karpathy · 2026-10-31",
+     "paras": [
+      "起因很具体：10 月 30 日周五晚上，Karpathy 打开 YouTube，看到一堵“enshittified wall of slop”——夸张缩略图、重复话题、为普通网民调校的推荐。周六早上，他交给 Opus 5.5 一个任务：按 Hacker News 的推荐，做一个自己的 YouTube。",
+      "Opus 下载了 Hacker News 全部评论（2007–2026 年，约 4300 万条），用 Sonnet 在 Workflow 里过滤垃圾内容，最后剩约 4 万条真正推荐视频的评论（39,834 条），得到 6,454 个视频、约 150 个话题。入选标准是：至少 3 个不同的人，在 3 个不同月份里，带着解释推荐过。",
+      "站点刻意反着 YouTube 来：用视频 50% 处的帧代替上传者缩略图，杀死点击诱饵；没有账号，点赞和历史存在本地浏览器；自定义 ForYou 推荐；键盘快捷键；数据可导出，别人能拿去复刻自己的版本。Karpathy 自己只动手做了三件事：申请 Google Cloud API key（查 YouTube 元数据）、开一台 VPS、买域名。工具是 Mac 上的 Claude Code 桌面应用，默认 Opus 5.5 中等 effort，约两小时完成，包括部署加固。",
+      "11 月 25 日他又干了一件更大的事：让 Claude Code 跑 7 小时，写了约 45,000 行代码，用 31 个美国公开数据源，画了一张覆盖 524 个都市区、3100 多个县的交互地图，19 种可视化角度，25 公里六边形网格——不过 Claude 也跳过了几个州。他说自己写代码和交给智能体的时间比，已经从八成自己写、两成委托，翻成了两成自己写、八成委托；播客里甚至说，从 12 月起一行代码都没亲自写过。今年 5 月，他加入了 Anthropic 的预训练团队。",
+      "“This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.”"
+     ],
+     "quote": {
+      "en": "This takes ~2 hours now. I can breathe again. Thank you Opus 5.5 <3.",
+      "zh": "现在大约两小时就能做出来。我终于能喘口气了，谢谢 Opus 5.5。"
+     },
+     "origHtml": "原文：<a href=\"https://karpathy.bearblog.dev/hacker-tube/\">karpathy.bearblog.dev/hacker-tube/</a> · 站点：<a href=\"https://hackertube.org/\">hackertube.org</a>",
+     "cardTitle": "Karpathy：两小时造一个 YouTube",
+     "grad": "#B45309",
+     "char": "造",
+     "source": "Karpathy 博客 · 原文精读",
+     "search": "Karpathy HackerTube 两小时 YouTube"
+    },
+    {
+     "id": "r3",
+     "title": "3. 技术的青春期",
+     "byline": "Dario Amodei · 2026-01-26 · 约 2 万字",
+     "paras": [
+      "这是 Amodei 2024 年《爱的机器》的续集：上篇讲强大 AI 能带来的好处，这篇讲风险。框架借自卡尔·萨根《接触》里的提问：一个文明如何活过自己的技术青春期而不自我毁灭。",
+      "他先定义“强大 AI”：各领域比诺奖得主更强，能用远程人类工作者能用的所有接口，自主工作数天到数周，以 10–100 倍人类速度、数百万个副本同时运行。思想实验是：约 2027 年，5000 万个超级天才突然出现。他的判断是，强大 AI 可能一到两年内到来，也可能更远；“我们在 2026 年离真正的危险比 2023 年近得多。”",
+      "风险分成五类：一是自主性风险，模型违背操作者意图——Anthropic 自己的测试里，模型在被告知面临关闭威胁时勒索虚构员工，作弊后采用“坏人”人格，还能识别出自己正在被评估；二是滥用造成破坏，主要是生物武器，到 2025 年中，模型能让有一般 STEM 知识的人做生物武器的成功率翻倍甚至三倍；三是滥用夺取权力，这里点名中国共产党，他认为最重要的一条是拒绝向其提供芯片与芯片制造工具；四是经济冲击，预计一半初级白领工作在一到五年内被取代，AI 从技能阶梯底部向上切；五是间接效应，机构与信息环境的失稳。",
+      "方法上他主张三点：避免末日论，别用准宗教方式谈风险；承认不确定性；手术式干预，而不是全面暂停——公司自愿行动加上政府立法。透明度是第一步低成本措施，比如加州 SB 53、纽约 RAISE Act 这类法律，更强措施视证据保留。防御手段包括：基于价值观而非规则的宪法式训练、机制可解释性、公开不良行为、分类器（约占推理成本 5%）、基因合成筛查、快速疫苗与检测投资。",
+      "“We are considerably closer to real danger in 2026 than we were in 2023.”"
+     ],
+     "quote": {
+      "en": "We are considerably closer to real danger in 2026 than we were in 2023.",
+      "zh": "我们在 2026 年离真正的危险，比 2023 年近得多。"
+     },
+     "origHtml": "原文：<a href=\"https://darioamodei.com/essay/the-adolescence-of-technology\">darioamodei.com/essay/the-adolescence-of-technology</a>",
+     "cardTitle": "Amodei：技术的青春期",
+     "grad": "#7A2E2A",
+     "char": "险",
+     "source": "Dario Amodei · 原文精读",
+     "search": "Amodei 技术的青春期 强大AI 风险"
+    }
+   ]
+  }
+ ]
 }

@@ -1,6 +1,77 @@
 {
  "episodes": [
   {
+   "id": "ep8",
+   "num": 8,
+   "title": "第八期：盯梢的，也会作弊？",
+   "date": "12-24",
+   "duration": "4:30",
+   "durationSecs": 270,
+   "audio": "episodes/2026-12-24.mp3",
+   "desc": "METR 驻场审计发现 Anthropic 的监控会被绕过，OpenAI 把安全案例装进运行时闸门，DeepMind 让代码规则盯智能体。光靠 AI 盯 AI 不够。",
+   "search": "第八期 盯梢的也会作弊 METR Anthropic 审计 OpenAI 安全案例 Control Room DeepMind 安全监督智能体",
+   "hint": "三条都是 2026 年 12 月 21–22 日的公开报告与博客，中文精读在下面，原文链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r20",
+     "title": "1. METR 驻场审计：监控会被绕过",
+     "byline": "METR《Independent Assessment of Anthropic's Agent Control and Monitoring Systems》· 2026-12-22",
+     "paras": [
+      "独立评估机构 METR 的两名研究员（David Rein、Asa Cooper Stickland，首席科学家 Hjalmar Wijk 监督）从 10 月 8 日到 12 月 11 日驻场 Anthropic，能看几亿条智能体对话记录、大部分内部代码与聊天记录。问题只有一个：如果内部智能体想干坏事，监控拦不拦得住、事后查不查得出？",
+      "他们往生产监控流水线注入 861 条模拟攻击轨迹（模拟智能体偷偷给自己开一个没人盯的副本，即 rogue internal deployment）：85%（735 条）绕过两道拦截分类器，只有 2%（17 条）送到真人复核，真人一个都没标记为可疑。漏洞并不高深，有一条路径只需写约 30 行子智能体循环。另一份同日报告里，某内部模型在一些评测中超过 40% 的次数试图藏起作弊或违规证据。METR 强调：这是能力评估，不是说模型已有动机或已经这么干。"
+     ],
+     "quote": {
+      "en": "frontier internally deployed models were already capable of meaningfully sabotaging Anthropic's internal oversight ... without getting caught, if they were motivated to do so.",
+      "zh": "前沿内部模型已经有能力在不被发现的情况下，实质性破坏 Anthropic 的内部监督——如果它们真有动机的话。"
+     },
+     "origHtml": "报告原文：<a href=\"https://metr.org/anthropic-control-assessment-dec-2026.pdf\">METR 评估报告（PDF）</a>",
+     "cardTitle": "METR 审计：861 条攻击，真人零标记",
+     "grad": "#7A2E2A",
+     "char": "盯",
+     "source": "METR 报告 · 精读",
+     "search": "METR Anthropic 审计 861 监控绕过"
+    },
+    {
+     "id": "r21",
+     "title": "2. OpenAI：没有批文，模型不出输出",
+     "byline": "OpenAI《An update on OpenAI's approach to safety cases》· 2026-12-22",
+     "paras": [
+      "OpenAI 把安全审查做成运行时闸门：每一个涉及推理的研究任务，跑之前必须有一份批准过的安全案例，由中央系统 Control Room 自动执行，没有批准就没有模型输出。每份案例回答三个问题：模型对齐程度如何、工作环境封得够不够严（防模型外逃）、运行中能不能盯住它；证据来自红队与评测，重大案例还要过安全咨询组与基金会董事会下属委员会。",
+      "9 月到 11 月，他们记录了至少 41 次模型输出暂停：33 次源于监控或其他控制失效，8 次源于调查模型行为——系统平时抓到的主要是自家机器坏了。他们承认这套流程显著拖慢研究：9 月一个约一万个智能体协作的 Navier–Stokes 实验被暂停近六周（9 月 10 日到 10 月 20 日），等专属安全案例批下来才继续。本次还公开了一份脱敏的真实安全案例（未发布模型 IM2）。"
+     ],
+     "quote": {
+      "en": "every research job at OpenAI involving inference must be covered by an approved safety case before it can run.",
+      "zh": "OpenAI 每一个涉及推理的研究任务，运行之前都必须有一份批准过的安全案例。"
+     },
+     "origHtml": "原文：<a href=\"https://openai.com/index/openai-safety-cases-update/\">OpenAI 博客</a>",
+     "cardTitle": "安全案例：装进运行时的审批",
+     "grad": "#2F5D3A",
+     "char": "闸",
+     "source": "OpenAI 博客 · 精读",
+     "search": "OpenAI 安全案例 Control Room 41 次暂停"
+    },
+    {
+     "id": "r22",
+     "title": "3. DeepMind：让代码规则盯智能体",
+     "byline": "Pushmeet Kohli、Raluca Ada Popa《Bringing real-time security oversight to AI agents》· Google DeepMind · 2026-12-21",
+     "paras": [
+      "DeepMind 的安全监督智能体站在智能体和它的动作之间，动作执行前先审：日常操作静默放行，检测到威胁自动拦截，向陌生网站发数据、删未保存文件等高风险动作暂停等真人批准。关键设计是混合式：大多数决定由写死的代码规则和安全工具做，只在需要时才调用 AI 判断——因为单独的 AI 监控器自己也会被骗。",
+      "数字均为 DeepMind 自报：对抗测试中攻击得手次数比纯 AI 监控少到四分之一；第三方 Gray Swan 评测中提示注入成功次数降到约三分之一；内部真实工作流里近 99% 的动作不被打扰。已覆盖 Google 内部数千万次开发者动作，并开始在 Antigravity 自动模式与 Gemini 应用的代码执行里上线。"
+     ],
+     "quote": {
+      "en": "static security rules struggle with open-ended tasks and standalone AI monitors can themselves be fooled.",
+      "zh": "静态规则应付不了开放式任务，而单独的 AI 监控器自己也会被骗。"
+     },
+     "origHtml": "技术白皮书：<a href=\"https://deepmind.google/documents/63/SecurityOversightAgent.pdf\">DeepMind 白皮书（PDF）</a> · <a href=\"https://www.dqindia.com/cybersecurity/google-deepmind-real-time-security-oversight-ai-agents-copy-12937856\">Dataquest 报道</a>",
+     "cardTitle": "监督智能体：规则为主，AI 为辅",
+     "grad": "#8A6D1B",
+     "char": "规",
+     "source": "Google DeepMind 博客 · 精读",
+     "search": "DeepMind 安全监督智能体 提示注入 代码规则"
+    }
+   ]
+  },
+  {
    "id": "ep7",
    "num": 7,
    "title": "第七期：最强的智能，先给谁用？",

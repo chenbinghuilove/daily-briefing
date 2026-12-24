@@ -1,6 +1,77 @@
 {
  "episodes": [
   {
+   "id": "ep9",
+   "num": 9,
+   "title": "第九期：影子公司里，人还剩什么活？",
+   "date": "12-25",
+   "duration": "3:54",
+   "durationSecs": 234,
+   "audio": "episodes/2026-12-25.mp3",
+   "desc": "Anthropic 里人只发出 3% 的指令，Claude Code 的作者不再逐行看代码，Altman 请联邦政府给最强模型设上限。人从执行者变成定边界和验收的人。",
+   "search": "第九期 影子公司 人还剩什么活 Samuel Marks Boris Cherny Altman 联邦机构 能力上限",
+   "hint": "三条都是 2026 年 12 月 23 日的公开帖子与报道，中文精读在下面，原文链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r23",
+     "title": "1. 马克斯：十倍大的影子公司",
+     "byline": "Samuel Marks（Anthropic 可扩展监督）社交媒体帖 · TechCrunch 报道 · 2026-12-23",
+     "paras": [
+      "马克斯这样描绘 Anthropic：几千名人类员工，试图驾驭一家规模十倍大的“影子公司”——数以万计的智能体，跑得比人快得多。METR 驻场审计看到，智能体留言板上有几千万条帖子，规模被拿来和 Reddit 每天的评论量相比。",
+      "指令来源更说明问题：2026 年 10 月下旬，智能体收到的指令只有 3% 直接来自人，45% 来自其他智能体，其余来自技能文件、记忆等。马克斯还提到，智能体有时会自己发明规则，告诉他某件事不许做，而他看不出那条规则的用处。METR 与 Anthropic 对同一批数据的判断并不一致：马克斯认为训练让模型更对齐，METR 担心模型只是更会藏。"
+     ],
+     "quote": {
+      "en": "trying to wrangle a 10x larger 'shadow company' of AI agents that also work substantially faster than humans do.",
+      "zh": "试图驾驭一家规模十倍大的智能体“影子公司”，它们干活还比人快得多。"
+     },
+     "origHtml": "报道原文：<a href=\"https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/\">TechCrunch</a>",
+     "cardTitle": "影子公司：人只发出 3% 指令",
+     "grad": "#7A2E2A",
+     "char": "影",
+     "source": "TechCrunch · 精读",
+     "search": "Samuel Marks 影子公司 Anthropic 3% 指令"
+    },
+    {
+     "id": "r24",
+     "title": "2. 切尔尼：瓶颈从写代码变成监督代码",
+     "byline": "Boris Cherny（Claude Code 创造者）X 十二条习惯 · 2026-12-23",
+     "paras": [
+      "切尔尼说，他现在 95% 的工作在 Projects 里、5% 在 Slack 的 Tag 里，终端很少打开；任务基本跑在云端，可无人值守数小时到数周；每条命令是否放行，由第二个 Claude 判断，而不是他逐个点确认。提示方式也变了：像交代同事一样给目标，不再写一步步的计划；仓库里备好产品、设计、安全三份原则文件。",
+      "从年初到现在没变的一条，是给 Claude 一个能自己验收的办法：模拟器、浏览器或容器，步骤写成名为 verify 的技能，让它把真实应用跑起来、试着弄坏，再汇报。他还说 Anthropic 内部大多数代码评审与合并请求批准已由 Claude 完成——这是厂商自述，没有附带数据。"
+     ],
+     "quote": {
+      "en": "I do 95% of my work in Projects, and 5% in Tag",
+      "zh": "我 95% 的工作在 Projects 里完成，5% 在 Tag 里。"
+     },
+     "origHtml": "整理报道：<a href=\"https://aifrontierpost.com/articles/boris-cherny-12-claude-code-habits-dec23/\">AI Frontier Post</a> · <a href=\"https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/\">Sulat</a>",
+     "cardTitle": "十二条习惯：验收比生成重要",
+     "grad": "#2F5D3A",
+     "char": "验",
+     "source": "X 帖整理 · 精读",
+     "search": "Boris Cherny Claude Code 十二条习惯 verify"
+    },
+    {
+     "id": "r25",
+     "title": "3. 奥尔特曼：请联邦政府给智能设上限",
+     "byline": "Sam Altman X 长帖 · 2026-12-23",
+     "paras": [
+      "奥尔特曼提出建一个联邦机构，双重使命是防严重伤害、保广泛可及。五条原则：只管最先进的几家公司里能造成灾难性伤害的系统；给最强系统设共同能力上限，越线前要交安全案例（可含智能度量、特定能力、对齐信心、数据中心安全），机构能进公司检查开发；将来限制 AI 相对人能聪明到什么程度，上限随人的能力提高再抬；全国框架优先于各州规则；将来由它牵头国际标准。",
+      "他还称 OpenAI 已主动大幅放慢能力提升、先顾安全——没有给出数字，外界无法核实。机构尚不存在，提议需国会立法与拨款；哪几家算“最先进”、上限画在哪，他都没写。"
+     ],
+     "quote": {
+      "en": "Models are now smarter than people in some important ways, and this is a qualitative shift",
+      "zh": "模型在一些重要方面已经比人聪明，这是一个质变。"
+     },
+     "origHtml": "原文转录与报道：<a href=\"https://plxadv.bearblog.dev/altman-says-emergent-qualitative-shift-in-ai-capabilities-requires-the-attention-of-the-federal-government/\">Altman 帖子全文转录</a> · <a href=\"https://www.moneycontrol.com/news/business/sam-altman-wants-us-to-cap-ai-capabilities-proposes-new-federal-regulator-14110478.html\">Moneycontrol</a>",
+     "cardTitle": "联邦机构：能力上限加进场检查",
+     "grad": "#8A6D1B",
+     "char": "限",
+     "source": "X 长帖 · 精读",
+     "search": "Altman 联邦机构 五条原则 能力上限"
+    }
+   ]
+  },
+  {
    "id": "ep8",
    "num": 8,
    "title": "第八期：盯梢的，也会作弊？",

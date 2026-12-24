@@ -79,5 +79,14 @@
     <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-24.mp3" length="4356068" type="audio/mpeg" />
     <itunes:duration>4:30</itunes:duration>
   </item>
+  <item>
+    <title>第九期：影子公司里，人还剩什么活？</title>
+    <link>https://chenbinghuilove.github.io/daily-briefing/</link>
+    <description>Anthropic 里人只发出 3% 的指令（Marks 的影子公司），Claude Code 作者 Cherny 不再逐行看代码、只定目标和验收，Altman 请联邦政府给最强模型设能力上限。人从执行者变成定边界的人。</description>
+    <pubDate>Fri, 25 Dec 2026 07:00:00 +0800</pubDate>
+    <guid isPermaLink="false">daily-briefing-2026-12-25-ep09</guid>
+    <enclosure url="https://chenbinghuilove.github.io/daily-briefing/episodes/2026-12-25.mp3" length="3766628" type="audio/mpeg" />
+    <itunes:duration>3:54</itunes:duration>
+  </item>
 </channel>
 </rss>

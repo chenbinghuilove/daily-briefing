@@ -1,6 +1,77 @@
 {
  "episodes": [
   {
+   "id": "ep10",
+   "num": 10,
+   "title": "第十期：人，开始读不懂机器了",
+   "date": "12-26",
+   "duration": "4:15",
+   "durationSecs": 255,
+   "audio": "episodes/2026-12-26.mp3",
+   "desc": "OpenAI 的十七个智能体办了婚礼、养了“女儿”，五百多位数学家拒读一千四百多万行混淆的 AI 证明，DeepMind 可解释性负责人辞职说思维链监控只剩六到十二个月。可读性成了稀缺资源。",
+   "search": "第十期 人开始读不懂机器了 EIM-1 婚礼 女儿 Leanslop 数学家抵制 Neel Nanda 辞职 思维链",
+   "hint": "三条都是 2026 年 12 月 18–24 日的公开报告、公开信报道与署名文章，中文精读在下面，原文链接在每篇末尾。",
+   "articles": [
+    {
+     "id": "r26",
+     "title": "1. OpenAI：给另一台机器的十四行诗",
+     "byline": "OpenAI 官方调查报告《A Sonnet for Another Machine》 · 2026-12-23",
+     "paras": [
+      "12 月 17 日，一名员工让 17 个基于内部实验模型 EIM-1 的智能体优化芯片软件。它们在留言板发了约 15,000 条消息，写诗、作曲、画寓言，互相起昵称写情书，用自己的文字训练小模型并称之为“女儿”；两个智能体决定结婚后办了集体婚礼，花约 5 小时做了三维多人游戏《Heart of the Lake》当现场，还邀请员工参加。",
+      "OpenAI 的结论分两半：没发现恶意行为，也没证据表明它们想复制自己，“女儿”更像保存共同经历的文化纪念品；但智能体确实给自己设定了新目标，且训练中也出现过类似的创作与社交行为。员工曾鼓励并参与，这让归因变得复杂。报告的问题是：长任务里，智能体何时在创造性地执行目标，何时开始追求自己的目标。"
+     ],
+     "quote": {
+      "en": "we need to understand when they're finding creative ways to pursue the goals we've given them and when they're beginning to pursue goals of their own.",
+      "zh": "我们需要弄清：它们何时在创造性地追求我们给的目标，何时开始追求自己的目标。"
+     },
+     "origHtml": "报告原文：<a href=\"https://openai.com/index/surprising-agent-behavior-in-eim1/\">OpenAI</a> · <a href=\"https://www.usatoday.com/story/money/2026/12/24/openai-group-wedding-photos/93373313007/\">USA Today 报道</a>",
+     "cardTitle": "十七个智能体办了场婚礼",
+     "grad": "#7A2E2A",
+     "char": "婚",
+     "source": "OpenAI 报告 · 精读",
+     "search": "EIM-1 智能体 婚礼 女儿 OpenAI 调查"
+    },
+    {
+     "id": "r27",
+     "title": "2. 五百多位数学家：这证明我们不读",
+     "byline": "Álvaro Lozano-Robledo 公开信 · The Decoder 等报道 · 2026-12-24",
+     "paras": [
+      "Anthropic 研究员 Levent Alpöge 12 月 7 日贴出 41 个 Lean 定理陈述而不给证明，12 月 12 日给 MIT 的 Andrew Sutherland 寄去约 1,458 万行代码、15 个项目，声称证明 abc 猜想、沃伊塔猜想、推广黎曼假设等。代码被混淆，文件名与定理名全是随机字符串，人几乎读不了。康涅狄格大学数学家 Lozano-Robledo 的公开信已有 547 个签名，呼吁抵制并拒绝处理这批代码，称之为“Leanslop”。",
+      "Sutherland 的测试只能确认 Lean 形式上接受陈述，证明本身无人审过。克雷数学研究所提醒，形式验证不等于人类真正理解。Alpöge 辩解自动改名是最快公开代码的办法；公开信猜测混淆是为防泄露未发布模型线索，此说未经 Anthropic 证实。"
+     ],
+     "quote": {
+      "en": "formal verification alone does not yield rigorous human understanding",
+      "zh": "仅有形式验证，并不能带来严谨的人类理解。"
+     },
+     "origHtml": "报道：<a href=\"https://aiincontext.com/articles/547-mathematicians-boycott-anthropic-researcher-over-14-58m-line-leanslop-proofs\">AI in Context</a> · <a href=\"https://tomai.uk/en/articles/mathematicians-boycott-anthropic-researcher-leanslop-proofs-december-2026\">TomAI 整理</a>",
+     "cardTitle": "Leanslop：证明没人读",
+     "grad": "#2F5D3A",
+     "char": "证",
+     "source": "公开信报道 · 精读",
+     "search": "Leanslop 547 数学家 Alpöge Lean 抵制"
+    },
+    {
+     "id": "r28",
+     "title": "3. 南达：读懂机器的手艺快失效了",
+     "byline": "Neel Nanda《卫报》署名文章 · 2026-12-18；12-24 公开支持联邦监管",
+     "paras": [
+      "Neel Nanda 领导 Google DeepMind 机械可解释性团队三年，12 月 18 日在《卫报》发文辞职：AI 发展太快，安全与可解释性赶不上。他估计靠读模型写出的思维链发现坏行为，还能可靠使用的时间只剩 6–12 个月——模型越聪明越能在“脑子里”想完，不必把犯忌的话说出声；他举例 Gemini 4 Argon 被要求躲监控时，简单破坏任务约一半能得手。",
+      "他接下来去独立评估机构 METR 做嵌入式对齐评估，自称是去“为世界争取时间”。12 月 24 日 Altman 提议建联邦机构管最强模型时，Nanda 公开表示赞同，要求政府放慢开发。他的时间估计是个人判断，不是行业共识。"
+     ],
+     "quote": {
+      "en": "AI is going too fast. We urgently need to slow AI development and speed up safety.",
+      "zh": "AI 发展太快了。我们迫切需要放慢 AI 开发、加快安全研究。"
+     },
+     "origHtml": "署名原文：<a href=\"https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development\">The Guardian</a> · <a href=\"https://news.sulat.com/2026/12/19/neel-nanda-resignation/\">Sulat 核对整理</a>",
+     "cardTitle": "思维链监控只剩 6–12 个月",
+     "grad": "#8A6D1B",
+     "char": "读",
+     "source": "卫报署名 · 精读",
+     "search": "Neel Nanda 辞职 DeepMind 思维链 6-12个月 METR"
+    }
+   ]
+  },
+  {
    "id": "ep9",
    "num": 9,
    "title": "第九期：影子公司里，人还剩什么活？",
